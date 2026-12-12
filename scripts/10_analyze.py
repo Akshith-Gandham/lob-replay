@@ -12,6 +12,7 @@ t0 = time.time()
 tuned = json.load(open(a.tuned))
 REG = {"AAPL": "tight", "MSFT": "tight", "INTC": "tight", "AMZN": "wide", "GOOGL": "wide"}
 rows, shas = [], set()
+ppo_eps = {}
 for f in sorted(glob.glob(f"{a.dir}/*.json")):
     d = json.load(open(f))
     m, man = d["metrics"], d["manifest"]
