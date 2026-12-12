@@ -1,0 +1,71 @@
+{
+ "metrics": {
+  "messages_in_window": 518837,
+  "compared": 518836,
+  "matched": 518836,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "F": 6960,
+   "A": 240240,
+   "D": 196766,
+   "C": 29,
+   "E": 18842,
+   "U": 55627,
+   "X": 373
+  },
+  "non_book": {
+   "P": 13608
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "C": 29,
+   "E": 18632
+  },
+  "head_misses": {
+   "E": 210
+  },
+  "exec_paths": {
+   "cy:match": 18661,
+   "py:match": 18661,
+   "cy:reduce": 210,
+   "py:reduce": 210
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 601,
+  "day": "01302020",
+  "symbol": "AMZN",
+  "events_total": 670234,
+  "wall_s": 63.4,
+  "first_divergences": []
+ },
+ "manifest": {
+  "run_id": "recon_01302020_AMZN",
+  "git_sha": "ca3474a",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "01302020",
+   "symbol": "AMZN",
+   "events": "data/events",
+   "out": "results/test/recon_01302020_AMZN.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "01302020": "8f5399155242f8d84338c36fdd78a47c0b0aa3df5707829b20c5158c258364c6"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 63.4
+ }
+}
