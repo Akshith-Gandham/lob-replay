@@ -1,0 +1,72 @@
+{
+ "metrics": {
+  "messages_in_window": 1526626,
+  "compared": 1526625,
+  "matched": 1526625,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "D": 664392,
+   "A": 717844,
+   "F": 2041,
+   "U": 87469,
+   "E": 41222,
+   "C": 890,
+   "X": 12768
+  },
+  "non_book": {
+   "P": 5912
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 41088,
+   "C": 180
+  },
+  "head_misses": {
+   "E": 134,
+   "C": 710
+  },
+  "exec_paths": {
+   "cy:match": 41268,
+   "py:match": 41268,
+   "cy:reduce": 844,
+   "py:reduce": 844
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 501,
+  "day": "08302019",
+  "symbol": "MSFT",
+  "events_total": 1560584,
+  "wall_s": 143.3,
+  "first_divergences": []
+ },
+ "manifest": {
+  "run_id": "recon_08302019_MSFT",
+  "git_sha": "9547bf1",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "08302019",
+   "symbol": "MSFT",
+   "events": "data/events",
+   "out": "results/test/recon_08302019_MSFT.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "08302019": "2f6639a37487f377851883ed54171f5565f164556c1855a28abc8475ce408b47"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 143.3
+ }
+}

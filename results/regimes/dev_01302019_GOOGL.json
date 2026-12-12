@@ -1,0 +1,34 @@
+{
+ "metrics": {
+  "day": "01302019",
+  "symbol": "GOOGL",
+  "secs": 23400,
+  "median_spread_ticks": 57.0,
+  "mean_spread_ticks": 60.29927350427351,
+  "mean_mid": 1085.6453711538463,
+  "sigma_1s_dollars": 0.08749197267013867,
+  "frac_spread_1tick": 4.2735042735042735e-05
+ },
+ "manifest": {
+  "run_id": "regime_01302019_GOOGL",
+  "git_sha": "9547bf1",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "01302019",
+   "symbol": "GOOGL",
+   "events": "data/events",
+   "out": "results/regimes/dev_01302019_GOOGL.json"
+  },
+  "data_sha256": {
+   "01302019": "8c97b5b13bc451c012c2466fb7e258da134dab29aa47b67fe7b0088c78e870be"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 25.6
+ }
+}

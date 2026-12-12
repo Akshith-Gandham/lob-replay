@@ -1,0 +1,34 @@
+{
+ "metrics": {
+  "day": "03272019",
+  "symbol": "MSFT",
+  "secs": 23400,
+  "median_spread_ticks": 1.0,
+  "mean_spread_ticks": 1.119059829059829,
+  "mean_mid": 116.66648717948718,
+  "sigma_1s_dollars": 0.009065124115524487,
+  "frac_spread_1tick": 0.8904700854700854
+ },
+ "manifest": {
+  "run_id": "regime_03272019_MSFT",
+  "git_sha": "9547bf1",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "03272019",
+   "symbol": "MSFT",
+   "events": "data/events",
+   "out": "results/regimes/dev_03272019_MSFT.json"
+  },
+  "data_sha256": {
+   "03272019": "7997025b9e09dd6c2ecb0bfa48a856197e6e800711ab67367ee0f2ab724b9ba8"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 15.8
+ }
+}

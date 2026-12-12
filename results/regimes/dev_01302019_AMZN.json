@@ -1,0 +1,34 @@
+{
+ "metrics": {
+  "day": "01302019",
+  "symbol": "AMZN",
+  "secs": 23400,
+  "median_spread_ticks": 50.0,
+  "mean_spread_ticks": 53.9251282051282,
+  "mean_mid": 1652.2531829059828,
+  "sigma_1s_dollars": 0.14238866637468667,
+  "frac_spread_1tick": 0.0
+ },
+ "manifest": {
+  "run_id": "regime_01302019_AMZN",
+  "git_sha": "9547bf1",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "01302019",
+   "symbol": "AMZN",
+   "events": "data/events",
+   "out": "results/regimes/dev_01302019_AMZN.json"
+  },
+  "data_sha256": {
+   "01302019": "8c97b5b13bc451c012c2466fb7e258da134dab29aa47b67fe7b0088c78e870be"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 27.6
+ }
+}

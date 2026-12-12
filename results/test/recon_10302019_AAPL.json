@@ -1,0 +1,72 @@
+{
+ "metrics": {
+  "messages_in_window": 727347,
+  "compared": 727346,
+  "matched": 727346,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "A": 339514,
+   "E": 47314,
+   "F": 2866,
+   "D": 279141,
+   "U": 57651,
+   "C": 373,
+   "X": 488
+  },
+  "non_book": {
+   "P": 12453
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 46722,
+   "C": 280
+  },
+  "head_misses": {
+   "E": 592,
+   "C": 93
+  },
+  "exec_paths": {
+   "cy:match": 47002,
+   "py:match": 47002,
+   "cy:reduce": 685,
+   "py:reduce": 685
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 771,
+  "day": "10302019",
+  "symbol": "AAPL",
+  "events_total": 814001,
+  "wall_s": 77.4,
+  "first_divergences": []
+ },
+ "manifest": {
+  "run_id": "recon_10302019_AAPL",
+  "git_sha": "9547bf1",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "10302019",
+   "symbol": "AAPL",
+   "events": "data/events",
+   "out": "results/test/recon_10302019_AAPL.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "10302019": "0ad86b61a0eb7f1bce2cffca0e08c8658026451c68657ea6b06f61ff3710b999"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 77.4
+ }
+}
