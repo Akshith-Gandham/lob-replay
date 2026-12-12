@@ -34,3 +34,30 @@ Assuming the sample is what I recall (5 tickers, one day, 2012-06-21):
 ## What I need from the user
 
 Download the free sample zips (all tickers, the 10-level versions if offered) from the LOBSTER site into `lobreplay\data\raw\` and tell me. Downloading from that site needs a browser. I will compute checksums and fill in the real sample sizes here.
+
+## AMENDMENT 2026-12-12 (later): LOBSTER free sample is not available
+
+Read in a real browser: lobsterdata.com/home offers sign-in portals (individual, institute, student at 0.1 LDC/MB, conference and institution trials) and a "Book Sample Data" form that is only for owners of the book "Trades, Quotes and Prices" (purchase proof, emailed time-limited link). The `DataSamples.php` page renders empty. I found no free public sample. The sample-file facts above (5 tickers, one day) are therefore my recollection of an older offer and may no longer be obtainable. I did not fill in any form or create an account.
+
+### Free alternative with many independent days: Nasdaq TotalView-ITCH 5.0 daily files
+
+`https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/` is a public directory of full-market, order-level (L3) files with md5 sums. Listing read on 2026-12-12 (gz sizes):
+
+| File | Size |
+|---|---|
+| 01302019.NASDAQ_ITCH50.gz | 4.76 GB |
+| 03272019.NASDAQ_ITCH50.gz | 5.51 GB |
+| 07302019.NASDAQ_ITCH50.gz | 3.66 GB |
+| 08302019.NASDAQ_ITCH50.gz | 4.08 GB |
+| 10302019.NASDAQ_ITCH50.gz | 3.87 GB |
+| 12302019.NASDAQ_ITCH50.gz | 3.52 GB |
+| 01302020.NASDAQ_ITCH50.gz | 5.60 GB |
+
+The directory also lists newer files (S-prefixed names, 4.7 to 17.9 GB each, mostly contiguous days) that I have not examined, and 2018 md5 files without data.
+
+What this gives and costs:
+- Seven days spread over 13 months is the first sample that can support day-level resampling. Seven is still small; intervals will be wide and the README will say so.
+- ITCH carries order ids, adds, executes (with and without price), cancels, deletes, replaces, non-displayed trades and halts: the same information LOBSTER is built from, so exact visible-queue position is recoverable.
+- There is no LOBSTER-style snapshot file, so Stage 1 cannot be "match LOBSTER's orderbook file". It becomes: (a) Cython engine vs `reference.py` vs an independent third-party reconstruction (itch-book or similar) on the same messages, (b) ITCH self-consistency checks the engine must satisfy (execution hits the order at the front of its level at its price, executed size <= resting size, no crossed book outside auctions, replace semantics), (c) every disagreement classified. This is weaker as ground truth than an exchange-published snapshot and must be described that way.
+- I need a streaming ITCH 5.0 parser (spec PDF is public, 1.2 MB). Plan: Cython, filter to a chosen ticker set by stock-locate, write per-ticker per-day parquet. Not committed; checksums only.
+- Download needs the user's explicit OK per the project rules: 7 files, about 31 GB, from emi.nasdaq.com, 322 GB free on P:.
