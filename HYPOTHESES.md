@@ -1,0 +1,91 @@
+# Pre-registered hypotheses
+
+Written and committed before any reconciliation or replay experiment. Anything added later is marked AMENDMENT with date and reason; nothing above is rewritten. Prior art and scope: `docs/PRIOR_ART.md`, `docs/SCOPE.md`, `docs/DATA_INVENTORY.md`. Replay with queue models is a known method; this project is about the measurement, not novelty.
+
+## Data (frozen)
+
+- Source: Nasdaq TotalView-ITCH 5.0 daily files from `emi.nasdaq.com/ITCH/Nasdaq ITCH/`. Seven days: 2019-01-30, 2019-03-27, 2019-07-30, 2019-08-30, 2019-10-30, 2019-12-30, 2020-01-30. SHA-256 of each file is recorded in `data/checksums.txt`; the files are not committed or redistributed.
+- Dev days (design, tuning, ticker classification, debugging): 2019-01-30, 2019-03-27.
+- Test days (scored once per hypothesis): 2019-07-30, 2019-08-30, 2019-10-30, 2019-12-30, 2020-01-30. Any rerun after a code change is logged in `results/RERUN_LOG.md` with the reason and the first-run numbers stay reported.
+- Tickers (fixed now, before looking at any message): AAPL, MSFT, INTC, AMZN, GOOGL. A ticker-day is dropped only if the symbol is absent from the day's stock directory; drops are reported.
+- Spread regimes are assigned from dev days only, by median quoted spread during 09:30 to 16:00: at most 2 ticks = `tight`, at least 10 ticks = `wide`, anything else = `mid` and reported separately. Tick = $0.01.
+- Window: replay from 09:30:00.000 to 15:59:59.999 exchange time. The book at 09:30:00 is the end-of-pre-market book of the independent reconstruction. Opening and closing crosses are outside the window.
+- Independence: seven days, no two adjacent, is the unit of resampling. Five tickers on the same day share the market factor and are not independent samples. Seven days still gives wide intervals and the README will say so.
+
+## Stage 1: book reconciliation
+
+Three book implementations process the same visible messages (A add, F add with attribution, E executed, C executed with price, X cancel, D delete, U replace): the compiled `lobsim` engine, the pure-Python `lobsim` reference, and an independent minimal dict-based reconstruction written for this project (`ref -> side, price, shares`, no matching logic). Executions, cancels and deletes become `modify_reduce` / `cancel`, replace becomes cancel plus a new GTC add at the back of the level, adds become non-matching GTC limits. Non-displayed trades (P), crosses (Q), broken trades (B) and trading-action messages (H) have no visible-book effect and are counted, not dropped silently.
+
+Definitions: a message *matches* if, after it, the top-10 price/size levels on both sides and the order count are identical across the three implementations. Mask = an explicit list of message classes excluded from the denominator, each with its count.
+
+- **H1a (primary):** 100% of in-window visible messages match across the three implementations on every test ticker-day, after masking only the classes listed under H1b. Pass: every divergence is explained and classified as engine bug / data convention / unsupported feature / hidden liquidity. Fail: any unexplained divergence. Prediction: no engine bug found (my prior, 85%). Divergences I expect to be data conventions: orders in the book at 09:30 with ids that later receive events that the engine sees correctly (none expected); halts producing a locked or crossed visible book (expected, masked as `halt`).
+- **H1b (masks, committed in advance):** `halt` (from a trading-action message that is not Trading until the next Trading, and the first 10 seconds after resumption for the reopening cross), messages for a ticker-day after any `X`/`D` with an unknown reference (counted as `unknown_ref`, should be 0 in window). Anything else needing a mask is an AMENDMENT.
+- **H1c (descriptive):** fraction of executions that hit the head of the level queue (a price-time priority check on exchange data). Prediction: at least 99.9% of E/C messages hit the head order; the rest are reported with their classes (for example odd-lot, midpoint-peg or reserve-order refresh behaviour).
+- **Kill rule:** if the engine fails on more than 0.1% of messages for a reason not fixable in two working days, report the rate and root causes and run Stage 2 on the independent reconstruction instead, stating that the engine was not used.
+
+## Quint spec
+
+`specs/lob_matching.qnt`: integer-tick price-time book, GTC/IOC/FOK/post-only, `modify_reduce`, all four STP modes, over a bounded universe (3 prices, 3 sizes, 2 traders, 2 to 3 resting orders). Invariants: quantity conservation, FOK all-or-nothing under STP, no self-trade under any STP mode, no crossed book after every operation.
+
+- **H2 (primary):** the bounded model check reaches depth at least 6 with at least 50,000 distinct states and zero counterexamples, and the spec traces, replayed against `_book.pyx` and `reference.py`, produce identical books and events in all cases. Prior: zero counterexamples 75%; some mismatch between spec and engine 25%, of which most likely a spec ambiguity rather than an engine bug.
+- Kill criterion: if the spec does not run under `quint` at depth at least 6 after 2 working days, drop it and say so. A clean run is reported as "no counterexample up to depth N, S states", never "verified". The spec author is the engine author, so it checks consistency and exhaustiveness, not agreement with an exchange.
+
+## Stage 2: queue model and latency sensitivity
+
+### Strategies (frozen)
+
+- **PPO:** `ppo_mm_final.zip`, deterministic, zero-shot (trained only on the synthetic Poisson/Brownian environment).
+- **A-S (training params):** gamma 0.1, kappa 20, sigma 0.02, the repo's quantisation.
+- **A-S (dev-tuned):** gamma in {0.01, 0.1, 1}, kappa in {1, 5, 20, 100}, sigma set to the realised 1-second mid-change standard deviation of the ticker on dev days; best cell by dev-day P&L per fill under queue model M2 at zero latency, chosen per regime. Selected before any test day is read.
+- **Fixed offset k:** symmetric quotes at k ticks from mid, k in 1..6, best k chosen on dev days the same way.
+- PPO is not tuned on real data. That favours the baselines and is stated as the transfer-test asymmetry, not hidden. Retraining PPO in the replay environment is a stretch item; if done it is reported separately and labelled in-environment.
+
+### Environment mapping (frozen)
+
+- Decision interval 1 second; an episode is 1,000 seconds (the synthetic episode length). Inventory starts at 0 each episode, 1-share quotes on each side, offsets 1 to 6 ticks from the mid at the decision time. Episode ends early if |inventory| exceeds 20; inventory is marked to the mid at episode end.
+- Observation: `[mid change over the last interval in dollars, sign of the last visible aggressor trade (+1 buy, -1 sell, 0 none), inventory/20, 1 - t/T, own last quoted full spread in dollars]`, matching the training environment's definitions. PPO inputs on real data are out of distribution (volatility and trade-sign statistics differ); this is reported, not corrected.
+- A quote whose price is unchanged from the previous interval keeps its order and queue position; a changed quote is cancel-and-replace and joins the back of its level. Same rule for every strategy.
+- Quotes that would cross the visible book are not sent (post-only rule), counted as `rejected_quotes`.
+- Own orders do not affect the replayed stream (no market impact, no reaction by others). Fills are for 1 share.
+
+### Queue models
+
+- **M0 touch (optimistic bound):** a bid fills when a visible execution at a price at or below my bid price occurs; instantly.
+- **M1 risk-averse:** position ahead = visible size at my price when I join; it decreases only by executions at my level; cancels ahead are assumed to be behind me. (hftbacktest-style, reimplemented here.)
+- **M2 exact FIFO (reference):** position ahead tracked through order ids: cancels, deletes, replaces and executions of orders ahead each reduce it. Fill when the queue ahead is empty and an execution reaches me. Visible orders only; hidden liquidity is not modelled.
+- **M3 probabilistic:** from level totals only (no ids), a size decrease at my level that is not an execution reduces the queue ahead with probability f(ahead) / (f(ahead) + f(behind)), f(x) = x^3; seeded; 5 seeds.
+- **M4 pessimistic bound:** a fill counts only when my price level is fully consumed (the level is exhausted by executions). This is an assumption, not an empirical model; results under M4 are shown as a lower bound, never as a finding.
+- M2 is the reference because it uses order-level ground truth. M0, M1, M4 are bounds. M3 is judged against M2.
+
+### Latency
+
+Order-entry-to-live latency and cancel latency are equal and swept over {0, 100 microseconds, 1 ms, 10 ms, 100 ms}. A cancel decided at time t takes effect at t+L; a new order joins the queue at t+L. The simulation loop is single-threaded and driven by one seeded PRNG, and the same seed gives a byte-identical event log (tested). Fault injection (dropped or reordered fill notifications, strategy disconnect) is tested separately and is not part of the sweep.
+
+### Metrics
+
+Per (ticker, day, strategy, queue model, latency): fills, fills per hour, P&L per fill relative to the mid at fill time (ticks), adverse selection per fill at 1 s, 10 s and 60 s (signed mid change after the fill, in ticks), episode P&L marked to mid. Resampling: day-level bootstrap (7 days, 5 test days for scored hypotheses) as the primary interval; within-day circular block bootstrap over episodes (block length at least 3 episodes) as a secondary interval. No annualised Sharpe is reported. The "Sharpe ~30" in `rl-market-maker` is the ratio of mean to std of final P&L across 50 synthetic episodes; the equivalent statistic (episode-level mean/std, with its interval) is reported next to it for comparison and labelled as that statistic.
+
+### Known-answer checks (before real data)
+
+1. A synthetic stream with a known Poisson fill process: for a single queue with arrival rate lam of executions and an initial queue of size n, M1 and M2 must produce a fill-time distribution matching the analytic Gamma(n) time within a Kolmogorov-Smirnov test at 1%.
+2. M0 >= M2 >= M4 in fill count by construction on every stream (checked as an invariant, not a hypothesis).
+3. M2 with zero latency on a hand-built L3 sequence with known answers (unit tests).
+
+### Hypotheses (primary ones are Holm-corrected together over the five-test-day family; everything else is descriptive)
+
+- **H3 (primary, fill ratio):** on `tight` tickers, fills under M2 are fewer than half of fills under M0 for the dev-tuned A-S at 1-tick offsets (median across test ticker-days); on `wide` tickers the M2/M0 ratio is above 0.8 because quotes sit inside the spread at the front of the queue. Fail: either ratio on the wrong side of its threshold.
+- **H4 (primary, selection):** on `tight` tickers, mean 10-second adverse selection per fill is worse (more negative for the market maker) under M2 than under M0, for each of PPO and A-S dev-tuned. Sign prediction only.
+- **H5 (primary, transfer):** the synthetic headline does not transfer. Under M2 at zero latency on test days, (a) the PPO episode-level mean/std ratio is below 3, and (b) the day-level 95% interval for PPO minus A-S (dev-tuned) mean episode P&L includes 0 or is below 0. Fail if the PPO ratio is at least 3 or PPO beats dev-tuned A-S with an interval above 0.
+- **H6 (primary, latency):** P&L per fill degrades monotonically with latency, with under 10% of the zero-latency value lost up to 10 ms (the strategies requote once per second) and a visible loss at 100 ms. If P&L per fill is not positive at zero latency under M2, a collapse threshold is undefined and that is the result.
+- **H7 (descriptive):** M3 reproduces M2's fill count within 25% on `tight` tickers. M1 under-fills M2.
+
+Multiple testing: H3 to H6 are the only claims presented as hypothesis tests; Holm correction over them using day-level permutation or sign-flip p-values (5 test days limits the smallest attainable p-value to 1/32 for a one-sided sign-flip test, which is stated). Every other table is descriptive and labelled so.
+
+## What would make me report a null or negative result
+
+- If M2 P&L per fill is non-positive for every strategy at zero latency, the headline is "the synthetic edge does not survive queue realism in this data", reported with the assumption that decides it (queue model) and intervals, and not framed as a latency collapse.
+- If the intervals across five test days are wider than the differences between strategies, the ranking is reported as not resolved by this sample.
+
+## Stage 3 (stretch, no predictions until started)
+
+Latency percentiles of the replay loop (p50/p95/p99/p99.9 with intervals), and the same replay on the Almgren-Chriss schedules from `execution-tca`. Any speedup claim requires a profile and a before/after on the same machine.
