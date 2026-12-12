@@ -1,46 +1,72 @@
 {
- "messages_in_window": 1570134,
- "compared": 1570133,
- "matched": 1570133,
- "match_rate": 1.0,
- "mismatched": {},
- "masked": {
-  "seed_message": 1
+ "metrics": {
+  "messages_in_window": 1570134,
+  "compared": 1570133,
+  "matched": 1570133,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "A": 729541,
+   "D": 715424,
+   "U": 113673,
+   "F": 1817,
+   "E": 9485,
+   "C": 32,
+   "X": 162
+  },
+  "non_book": {
+   "P": 5060
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 9474,
+   "C": 31
+  },
+  "head_misses": {
+   "E": 11,
+   "C": 1
+  },
+  "exec_paths": {
+   "cy:match": 9505,
+   "py:match": 9505,
+   "cy:reduce": 12,
+   "py:reduce": 12
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 117,
+  "day": "01302019",
+  "symbol": "GOOGL",
+  "events_total": 1640196,
+  "wall_s": 177.0,
+  "first_divergences": []
  },
- "kinds": {
-  "A": 729541,
-  "D": 715424,
-  "U": 113673,
-  "F": 1817,
-  "E": 9485,
-  "C": 32,
-  "X": 162
- },
- "non_book": {
-  "P": 5060
- },
- "resyncs": 0,
- "head_hits": {
-  "E": 9474,
-  "C": 31
- },
- "head_misses": {
-  "E": 11,
-  "C": 1
- },
- "exec_paths": {
-  "cy:match": 9505,
-  "py:match": 9505,
-  "cy:reduce": 12,
-  "py:reduce": 12
- },
- "exec_bad": 0,
- "head_disagree": 0,
- "unknown_ref": 0,
- "seed_orders": 117,
- "day": "01302019",
- "symbol": "GOOGL",
- "events_total": 1640196,
- "wall_s": 164.2,
- "first_divergences": []
+ "manifest": {
+  "run_id": "recon_01302019_GOOGL",
+  "git_sha": "651efc3",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "01302019",
+   "symbol": "GOOGL",
+   "events": "data/events",
+   "out": "results/dev/recon_01302019_GOOGL.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "01302019": "8c97b5b13bc451c012c2466fb7e258da134dab29aa47b67fe7b0088c78e870be"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 177.0
+ }
 }

@@ -1,0 +1,72 @@
+{
+ "metrics": {
+  "messages_in_window": 812170,
+  "compared": 812169,
+  "matched": 812169,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "D": 349659,
+   "A": 362783,
+   "U": 89282,
+   "F": 1332,
+   "E": 9044,
+   "C": 22,
+   "X": 48
+  },
+  "non_book": {
+   "P": 6013
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 9010,
+   "C": 21
+  },
+  "head_misses": {
+   "E": 34,
+   "C": 1
+  },
+  "exec_paths": {
+   "cy:match": 9031,
+   "py:match": 9031,
+   "cy:reduce": 35,
+   "py:reduce": 35
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 202,
+  "day": "10302019",
+  "symbol": "GOOGL",
+  "events_total": 853420,
+  "wall_s": 98.0,
+  "first_divergences": []
+ },
+ "manifest": {
+  "run_id": "recon_10302019_GOOGL",
+  "git_sha": "028fa3b",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "10302019",
+   "symbol": "GOOGL",
+   "events": "data/events",
+   "out": "results/test/recon_10302019_GOOGL.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "10302019": "0ad86b61a0eb7f1bce2cffca0e08c8658026451c68657ea6b06f61ff3710b999"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 98.0
+ }
+}

@@ -1,45 +1,71 @@
 {
- "messages_in_window": 1219724,
- "compared": 1219723,
- "matched": 1219723,
- "match_rate": 1.0,
- "mismatched": {},
- "masked": {
-  "seed_message": 1
+ "metrics": {
+  "messages_in_window": 1219724,
+  "compared": 1219723,
+  "matched": 1219723,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "E": 22712,
+   "A": 573715,
+   "D": 523176,
+   "F": 2363,
+   "U": 97623,
+   "X": 73,
+   "C": 62
+  },
+  "non_book": {
+   "P": 10871
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 22385,
+   "C": 62
+  },
+  "head_misses": {
+   "E": 326
+  },
+  "exec_paths": {
+   "cy:reduce": 326,
+   "py:reduce": 326,
+   "cy:match": 22447,
+   "py:match": 22447
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 215,
+  "day": "03272019",
+  "symbol": "AMZN",
+  "events_total": 1279121,
+  "wall_s": 159.3,
+  "first_divergences": []
  },
- "kinds": {
-  "E": 22712,
-  "A": 573715,
-  "D": 523176,
-  "F": 2363,
-  "U": 97623,
-  "X": 73,
-  "C": 62
- },
- "non_book": {
-  "P": 10871
- },
- "resyncs": 0,
- "head_hits": {
-  "E": 22385,
-  "C": 62
- },
- "head_misses": {
-  "E": 326
- },
- "exec_paths": {
-  "cy:reduce": 326,
-  "py:reduce": 326,
-  "cy:match": 22447,
-  "py:match": 22447
- },
- "exec_bad": 0,
- "head_disagree": 0,
- "unknown_ref": 0,
- "seed_orders": 215,
- "day": "03272019",
- "symbol": "AMZN",
- "events_total": 1279121,
- "wall_s": 152.6,
- "first_divergences": []
+ "manifest": {
+  "run_id": "recon_03272019_AMZN",
+  "git_sha": "651efc3",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "03272019",
+   "symbol": "AMZN",
+   "events": "data/events",
+   "out": "results/dev/recon_03272019_AMZN.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "03272019": "7997025b9e09dd6c2ecb0bfa48a856197e6e800711ab67367ee0f2ab724b9ba8"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 159.3
+ }
 }

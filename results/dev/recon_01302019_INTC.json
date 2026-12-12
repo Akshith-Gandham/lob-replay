@@ -1,46 +1,72 @@
 {
- "messages_in_window": 1149640,
- "compared": 1149639,
- "matched": 1149639,
- "match_rate": 1.0,
- "mismatched": {},
- "masked": {
-  "seed_message": 1
+ "metrics": {
+  "messages_in_window": 1149640,
+  "compared": 1149639,
+  "matched": 1149639,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "A": 539669,
+   "F": 1690,
+   "U": 67028,
+   "D": 506902,
+   "E": 27528,
+   "X": 6224,
+   "C": 599
+  },
+  "non_book": {
+   "P": 2586
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 27433,
+   "C": 10
+  },
+  "head_misses": {
+   "C": 589,
+   "E": 95
+  },
+  "exec_paths": {
+   "cy:match": 27443,
+   "py:match": 27443,
+   "cy:reduce": 684,
+   "py:reduce": 684
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 260,
+  "day": "01302019",
+  "symbol": "INTC",
+  "events_total": 1165406,
+  "wall_s": 109.6,
+  "first_divergences": []
  },
- "kinds": {
-  "A": 539669,
-  "F": 1690,
-  "U": 67028,
-  "D": 506902,
-  "E": 27528,
-  "X": 6224,
-  "C": 599
- },
- "non_book": {
-  "P": 2586
- },
- "resyncs": 0,
- "head_hits": {
-  "E": 27433,
-  "C": 10
- },
- "head_misses": {
-  "C": 589,
-  "E": 95
- },
- "exec_paths": {
-  "cy:match": 27443,
-  "py:match": 27443,
-  "cy:reduce": 684,
-  "py:reduce": 684
- },
- "exec_bad": 0,
- "head_disagree": 0,
- "unknown_ref": 0,
- "seed_orders": 260,
- "day": "01302019",
- "symbol": "INTC",
- "events_total": 1165406,
- "wall_s": 117.7,
- "first_divergences": []
+ "manifest": {
+  "run_id": "recon_01302019_INTC",
+  "git_sha": "651efc3",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "01302019",
+   "symbol": "INTC",
+   "events": "data/events",
+   "out": "results/dev/recon_01302019_INTC.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "01302019": "8c97b5b13bc451c012c2466fb7e258da134dab29aa47b67fe7b0088c78e870be"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 109.6
+ }
 }

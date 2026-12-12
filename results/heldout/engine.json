@@ -1,0 +1,114 @@
+{
+ "metrics": {
+  "cases": 151,
+  "engines": {
+   "cy": {
+    "fail_determined": 0,
+    "fail_ambiguous": 1,
+    "failures": [
+     {
+      "case": "modify_same_qty",
+      "ambiguous": [
+       "A4"
+      ],
+      "diffs": [
+       {
+        "step": 1,
+        "op": [
+         "modify",
+         1,
+         5
+        ],
+        "want": {
+         "exc": "ValueError",
+         "bids": [],
+         "asks": [
+          [
+           100,
+           5,
+           1
+          ]
+         ]
+        },
+        "got": {
+         "trades": [],
+         "bids": [],
+         "asks": [
+          [
+           100,
+           5,
+           1
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "py": {
+    "fail_determined": 0,
+    "fail_ambiguous": 1,
+    "failures": [
+     {
+      "case": "modify_same_qty",
+      "ambiguous": [
+       "A4"
+      ],
+      "diffs": [
+       {
+        "step": 1,
+        "op": [
+         "modify",
+         1,
+         5
+        ],
+        "want": {
+         "exc": "ValueError",
+         "bids": [],
+         "asks": [
+          [
+           100,
+           5,
+           1
+          ]
+         ]
+        },
+        "got": {
+         "trades": [],
+         "bids": [],
+         "asks": [
+          [
+           100,
+           5,
+           1
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "n_ambiguous": 30,
+  "n_determined": 121
+ },
+ "manifest": {
+  "run_id": "heldout_engine",
+  "git_sha": "028fa3b",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "out": "results/heldout/engine.json"
+  },
+  "data_sha256": {},
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 0.0
+ }
+}

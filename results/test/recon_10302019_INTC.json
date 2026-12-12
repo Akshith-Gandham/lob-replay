@@ -1,0 +1,72 @@
+{
+ "metrics": {
+  "messages_in_window": 918885,
+  "compared": 918884,
+  "matched": 918884,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "U": 52680,
+   "A": 428487,
+   "F": 951,
+   "D": 400057,
+   "E": 22915,
+   "C": 767,
+   "X": 13028
+  },
+  "non_book": {
+   "P": 3323
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 22863,
+   "C": 15
+  },
+  "head_misses": {
+   "C": 752,
+   "E": 52
+  },
+  "exec_paths": {
+   "cy:match": 22878,
+   "py:match": 22878,
+   "cy:reduce": 804,
+   "py:reduce": 804
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 169,
+  "day": "10302019",
+  "symbol": "INTC",
+  "events_total": 934341,
+  "wall_s": 96.9,
+  "first_divergences": []
+ },
+ "manifest": {
+  "run_id": "recon_10302019_INTC",
+  "git_sha": "028fa3b",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "10302019",
+   "symbol": "INTC",
+   "events": "data/events",
+   "out": "results/test/recon_10302019_INTC.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "10302019": "0ad86b61a0eb7f1bce2cffca0e08c8658026451c68657ea6b06f61ff3710b999"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 96.9
+ }
+}

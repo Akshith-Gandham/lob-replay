@@ -27,6 +27,9 @@ class RefBook:
     totals: tuple[dict[int, list[int]], dict[int, list[int]]] = field(
         default_factory=lambda: ({}, {})
     )
+    members: tuple[dict[int, dict[int, int]], dict[int, dict[int, int]]] = field(
+        default_factory=lambda: ({}, {})
+    )
     prices: tuple[list[int], list[int]] = field(default_factory=lambda: ([], []))
     seq: int = 0
     unknown_ref: int = 0
@@ -38,8 +41,10 @@ class RefBook:
         lv = self.totals[side].get(price)
         if lv is None:
             self.totals[side][price] = [shares, 1]
+            self.members[side][price] = {ref: shares}
             insort(self.prices[side], price)
         else:
+            self.members[side][price][ref] = shares
             lv[0] += shares
             lv[1] += 1
 
@@ -49,6 +54,7 @@ class RefBook:
         lv[1] -= 1
         if lv[1] == 0:
             del self.totals[o.side][o.price]
+            del self.members[o.side][o.price]
             self.prices[o.side].remove(o.price)
 
     def reduce(self, ref: int, shares: int) -> int | None:
@@ -58,11 +64,13 @@ class RefBook:
             self.unknown_ref += 1
             return None
         if shares >= o.shares:
+            self.members[o.side][o.price].pop(ref, None)
             self._drop(o)
             del self.orders[ref]
             return 0
         o.shares -= shares
         self.totals[o.side][o.price][0] -= shares
+        self.members[o.side][o.price][ref] = o.shares
         return o.shares
 
     def delete(self, ref: int) -> bool:
@@ -71,6 +79,7 @@ class RefBook:
         if o is None:
             self.unknown_ref += 1
             return False
+        self.members[o.side][o.price].pop(ref, None)
         self._drop(o)
         return True
 
@@ -100,3 +109,14 @@ class RefBook:
     def in_arrival_order(self) -> list[tuple[int, _Order]]:
         """Resting orders oldest first, which is the FIFO order within each level."""
         return sorted(self.orders.items(), key=lambda kv: kv[1].seq)
+
+    def best(self) -> tuple[int | None, int | None]:
+        """Best bid and best ask price, None for an empty side."""
+        b = self.prices[BUY]
+        a = self.prices[SELL]
+        return (b[-1] if b else None), (a[0] if a else None)
+
+    def level_total(self, side: int, price: int) -> int:
+        """Total resting size at a level."""
+        lv = self.totals[side].get(price)
+        return lv[0] if lv else 0

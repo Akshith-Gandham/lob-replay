@@ -1,46 +1,72 @@
 {
- "messages_in_window": 1569454,
- "compared": 1569453,
- "matched": 1569453,
- "match_rate": 1.0,
- "mismatched": {},
- "masked": {
-  "seed_message": 1
+ "metrics": {
+  "messages_in_window": 1569454,
+  "compared": 1569453,
+  "matched": 1569453,
+  "match_rate": 1.0,
+  "mismatched": {},
+  "masked": {
+   "seed_message": 1
+  },
+  "kinds": {
+   "A": 726998,
+   "F": 3117,
+   "E": 62140,
+   "D": 657639,
+   "U": 113535,
+   "X": 4933,
+   "C": 1092
+  },
+  "non_book": {
+   "P": 6132
+  },
+  "resyncs": 0,
+  "head_hits": {
+   "E": 62021,
+   "C": 34
+  },
+  "head_misses": {
+   "E": 119,
+   "C": 1058
+  },
+  "exec_paths": {
+   "cy:match": 62055,
+   "py:match": 62055,
+   "cy:reduce": 1177,
+   "py:reduce": 1177
+  },
+  "exec_bad": 0,
+  "head_disagree": 0,
+  "unknown_ref": 0,
+  "seed_orders": 246,
+  "day": "01302019",
+  "symbol": "MSFT",
+  "events_total": 1653086,
+  "wall_s": 165.1,
+  "first_divergences": []
  },
- "kinds": {
-  "A": 726998,
-  "F": 3117,
-  "E": 62140,
-  "D": 657639,
-  "U": 113535,
-  "X": 4933,
-  "C": 1092
- },
- "non_book": {
-  "P": 6132
- },
- "resyncs": 0,
- "head_hits": {
-  "E": 62021,
-  "C": 34
- },
- "head_misses": {
-  "E": 119,
-  "C": 1058
- },
- "exec_paths": {
-  "cy:match": 62055,
-  "py:match": 62055,
-  "cy:reduce": 1177,
-  "py:reduce": 1177
- },
- "exec_bad": 0,
- "head_disagree": 0,
- "unknown_ref": 0,
- "seed_orders": 246,
- "day": "01302019",
- "symbol": "MSFT",
- "events_total": 1653086,
- "wall_s": 156.5,
- "first_divergences": []
+ "manifest": {
+  "run_id": "recon_01302019_MSFT",
+  "git_sha": "651efc3",
+  "dirty": true,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "day": "01302019",
+   "symbol": "MSFT",
+   "events": "data/events",
+   "out": "results/dev/recon_01302019_MSFT.json",
+   "depth": 10,
+   "limit": 0
+  },
+  "data_sha256": {
+   "01302019": "8c97b5b13bc451c012c2466fb7e258da134dab29aa47b67fe7b0088c78e870be"
+  },
+  "seeds": [],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 165.1
+ }
 }
