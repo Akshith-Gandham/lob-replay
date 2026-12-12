@@ -212,8 +212,8 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
         if not stopped and m is not None:
             bo, ao = strat.act(make_obs())
             last_spread = (bo + ao) * 0.01
-            mid_tick = int(np.floor(m / TICK + 0.5))
-            want = ((BUY, (mid_tick - bo) * TICK), (SELL, (mid_tick + ao) * TICK))
+            mid_ticks = m / TICK
+            want = ((BUY, int(np.ceil(mid_ticks - bo - 1e-9)) * TICK), (SELL, int(np.floor(mid_ticks + ao + 1e-9)) * TICK))
             for s, p in want:
                 if quote[s] == p or pending[s] == p:
                     continue

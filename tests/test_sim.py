@@ -98,3 +98,10 @@ def test_quotes_stop_at_the_last_decision_window():
     r = run_day(day(rows), FixedOffset(1), c)
     assert r.ep_alive_s == [2.0, 2.0]
     assert r.fills == []
+
+
+def test_one_tick_spread_quotes_are_symmetric_at_the_touch():
+    base = [add(1, 1, "B", 5, 1_000_000), add(2, 2, "S", 5, 1_000_100), add(3, 3, "B", 5, 999_900), add(4, 4, "S", 5, 1_000_200)]
+    evs = build(sorted(base + [ex(10 * NS + 5, 1, 5), ex(10 * NS + 6, 2, 5)], key=lambda r: r[1]))
+    r = run_day(evs, FixedOffset(1), cfg("M0"))
+    assert {(f.side, f.price) for f in r.fills} == {(BUY, 1_000_000), (1, 1_000_100)}
