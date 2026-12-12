@@ -1,7 +1,9 @@
 """Queue-position fill models for a one-share virtual limit order.
 
 Models (see HYPOTHESES.md): M0 touch, M1 risk-averse, M2 exact FIFO from order ids,
-M3 probabilistic from level totals only, M4 level-exhaustion lower bound.
+M3 probabilistic from level totals only, M4 trade-through lower bound.
+
+In M1 to M4 an execution at a strictly worse price than mine fills me: it proves my level was consumed.
 """
 
 from __future__ import annotations
@@ -38,10 +40,20 @@ class Tracker:
             return False
         return price <= self.price if self.side == BUY else price >= self.price
 
+    def _through(self, side: int, price: int) -> bool:
+        """Did resting orders trade strictly beyond my price, which proves my level was consumed?"""
+        if side != self.side:
+            return False
+        return price < self.price if self.side == BUY else price > self.price
+
     def on_exec(self, ref: int, side: int, price: int, vol: int, level_empty: bool) -> bool:
         """An execution of resting order `ref` at (side, price). True if this fills the virtual order."""
         if self.model == "M0":
             return self._hit_by_price(side, price)
+        if self._through(side, price):
+            return True
+        if self.model == "M4":
+            return False
         if side != self.side or price != self.price:
             return False
         if self.model == "M1":
@@ -60,7 +72,7 @@ class Tracker:
         if self.model == "M3":
             self.ahead -= vol
             return self.ahead < 0
-        return level_empty
+        return False
 
     def on_remove(self, ref: int, side: int, price: int, amount: int) -> None:
         """Size removed without an execution (cancel, delete, replace) at (side, price)."""

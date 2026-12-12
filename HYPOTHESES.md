@@ -134,3 +134,13 @@ Written after seeing dev-day results of a first grid. Nothing on test days has b
    - Dev reference: PPO -1.1 (tight), -73.5 (wide); as-trained A-S 2.6 (tight), 80.2 (wide).
 3. **H3 clarification.** "Dev-tuned A-S at 1-tick offsets" is not a defined strategy when the tuned A-S sits at 2 or 5 ticks. H3 is evaluated for every strategy, and `fixed:1` is added to the scored set as the 1-tick reference. The primary H3 reading is the fixed 1-tick strategy.
 4. Manifests mark a run dirty only if code paths (src, scripts, tests, heldout, specs, pyproject.toml, setup.py) have uncommitted changes.
+
+## AMENDMENT 2026-12-12 (sanity check on dev data, before any test-day Stage 2 run)
+
+A dev sanity run (fixed 2-tick quotes, MSFT 2019-03-27) showed M4 filling more often than M2 (703 vs 569 fills), which contradicts M4 being a lower bound. Cause: M4 as implemented fired when a price level emptied, which can happen with no executed volume reaching my order. Corrected definitions, which replace the earlier M4 text and add one rule to M1 to M3:
+
+- **M4 (pessimistic bound):** a fill counts only on a trade-through: a resting order at a strictly worse price than mine is executed (for a bid at p, an execution of a resting bid below p; for an ask, above p), which proves my level was consumed.
+- **Through-trade rule:** in M1, M2 and M3 as well, a trade-through also fills the virtual order. M0 already fills on any execution at or beyond my price.
+- By construction the fill sets satisfy M4 contained in M2 contained in M0 for the same quote path (the invariant listed under known-answer check 2).
+
+The dev selection run before this change is discarded and redone on the corrected code (it used M2 without the through-trade rule).

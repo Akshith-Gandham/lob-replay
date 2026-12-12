@@ -74,9 +74,19 @@ def test_m0_touch_ask_fills_at_or_above():
     assert t.on_exec(5, SELL, 101, 1, False) is True
 
 
-def test_m4_needs_level_exhaustion():
+def test_m4_fills_only_on_trade_through():
     t = mk("M4")
-    assert feed_execs(t, 8, level_empty_at=7) == 8
+    assert t.on_exec(1, BUY, 100, 3, True) is False
+    assert t.on_exec(60, BUY, 100, 1, True) is False
+    assert t.on_exec(61, BUY, 99, 1, False) is True
+
+
+def test_through_trade_fills_every_model_but_other_side_does_not():
+    for model in ("M0", "M1", "M2", "M3", "M4"):
+        assert mk(model).on_exec(70, BUY, 99, 1, False) is True
+        assert mk(model).on_exec(70, SELL, 120, 1, False) is False
+    for model in ("M1", "M2", "M3", "M4"):
+        assert mk(model, side=SELL, price=100).on_exec(70, SELL, 101, 1, False) is True
 
 
 def test_poisson_fill_time_is_gamma_for_m1_m2_m3():
