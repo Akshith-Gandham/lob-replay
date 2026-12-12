@@ -111,3 +111,16 @@ Dev days (2019-01-30, 2019-03-27) were reconciled for all five tickers: 14.4 mil
 ## AMENDMENT 2026-12-12 (clarification, before any tuning or scored Stage 2 run)
 
 Episode stop. "Episode ends early if |inventory| exceeds 20; inventory is marked to the mid at episode end" is read as: an early-stopped episode ends at the stop and is marked at the mid at the stop time, as the training environment terminates at the stop. A first implementation carried the stopped inventory unmanaged to the 1,000-second boundary; a smoke run on one MSFT dev day showed this made episode P&L mostly directional luck (all three episodes stopped at inventory 21 and were marked 1,000 s later), so it was corrected before any tuning or scored run. Per-episode time alive is reported next to episode P&L. Because stopped episodes are shorter, episode P&L is not comparable across strategies with very different stop rates; the stop rate and time alive are reported for every cell, and per-fill metrics are reported beside it.
+
+## AMENDMENT 2026-12-12 (after the first dev grid, before any test-day Stage 2 run)
+
+Written after seeing dev-day results of a first grid. Nothing on test days has been run for Stage 2.
+
+1. **Bug fixed.** The last episode of a day ran about 400 s past its 1,000 s window because quotes stayed live after the final decision. Episodes now end exactly at `open + 23,000 s`; events after that are ignored. The first dev grid is discarded for that reason (dev run, never used for a scored claim).
+2. **A-S baseline is degenerate in the original grid.** With realistic sigma the inventory skew `q * gamma * sigma^2 * tau` is far below one tick for gamma up to 1, so every cell is a fixed symmetric offset of about `1/kappa` dollars and gamma has no effect (dev table showed identical results across gamma). The same arithmetic holds in the synthetic environment (sigma 0.02, gamma 0.1, |q| <= 20 gives a skew under 0.001 ticks times tau), which supports the repo's own explanation that quantisation removes the A-S skew. A baseline with no inventory control is a weak comparator against an agent trained to control inventory, so the baseline set is widened before any scored run:
+   - A-S grid becomes gamma in {0.1, 1, 10, 100, 1000} x kappa in {20, 50, 100, 200, 500}, sigma as before (25 cells).
+   - New family `skew:k:c`: base offset k in 1..6 ticks, shifted by `round(c * inventory)` ticks toward flat, c in {0.1, 0.25, 0.5, 1.0} ticks per share (24 cells).
+   - Fixed offsets k in 1..6 as before.
+   - Selection per regime and family by the rule in the earlier amendment (mean marked episode P&L under M2 at zero latency on the two dev days, at least 50 fills per dev ticker-day).
+   - PPO stays untuned on real data. The as-trained A-S (gamma 0.1, kappa 20, sigma 0.02) is kept as the repository's own baseline.
+3. **Strategies in the scored comparison:** PPO, A-S as trained, A-S tuned, fixed tuned, skew tuned.

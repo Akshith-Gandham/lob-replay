@@ -50,6 +50,20 @@ class FixedOffset:
         return self.k, self.k
 
 
+class InventorySkew:
+    """Fixed base offset k, shifted by `c` ticks per share of inventory toward flattening."""
+
+    def __init__(self, k: int, c: float, inv_scale: float = 20.0) -> None:
+        self.k, self.c, self.inv_scale = k, c, inv_scale
+        self.name = f"skew{k}_{c}"
+
+    def act(self, obs: npt.NDArray[np.float32]) -> tuple[int, int]:
+        shift = int(np.round(self.c * float(obs[2]) * self.inv_scale))
+        bid = int(np.clip(self.k + shift, 1, MAX_OFFSET))
+        ask = int(np.clip(self.k - shift, 1, MAX_OFFSET))
+        return bid, ask
+
+
 class PPOPolicy:
     """A stable-baselines3 PPO checkpoint, deterministic, used zero-shot."""
 

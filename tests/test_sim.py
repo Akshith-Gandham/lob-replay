@@ -90,3 +90,11 @@ def test_inventory_stop_marks_at_stop_time_and_ends_quoting():
     assert r.ep_stopped == [True]
     assert len(r.fills) == 3
     assert abs(r.ep_alive_s[0] - 2.5) < 1e-6
+
+
+def test_quotes_stop_at_the_last_decision_window():
+    rows = [add(10 * NS + 100, 100, "B", 1, 1_000_000), ex(15 * NS + 500_000_000, 100, 1)]
+    c = SimConfig(model="M0", open_ns=10 * NS, close_ns=18 * NS, interval_ns=NS, episode_len=2, max_episodes=2)
+    r = run_day(day(rows), FixedOffset(1), c)
+    assert r.ep_alive_s == [2.0, 2.0]
+    assert r.fills == []

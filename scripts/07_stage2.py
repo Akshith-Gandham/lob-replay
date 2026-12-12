@@ -2,7 +2,7 @@ import argparse, json, os, sys, time
 import numpy as np
 from lobreplay.refbook import RefBook, BUY, SELL
 from lobreplay.sim import SimConfig, run_day
-from lobreplay.strategies import AvellanedaStoikov, FixedOffset, PPOPolicy
+from lobreplay.strategies import AvellanedaStoikov, FixedOffset, InventorySkew, PPOPolicy
 from lobreplay.manifest import manifest, data_sha256
 
 ap = argparse.ArgumentParser()
@@ -70,6 +70,8 @@ def make(spec):
         return _ppo["ppo"]
     if p[0] == "as":
         return AvellanedaStoikov(float(p[1]), float(p[2]), float(p[3]), name=spec)
+    if p[0] == "skew":
+        return InventorySkew(int(p[1]), float(p[2]))
     if p[0] == "fixed":
         return FixedOffset(int(p[1]))
     raise ValueError(spec)

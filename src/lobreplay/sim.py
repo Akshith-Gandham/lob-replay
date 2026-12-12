@@ -107,6 +107,7 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
     if cfg.max_episodes:
         n_ep = min(n_ep, cfg.max_episodes)
     n_dec = n_ep * ep_len
+    end_ns = cfg.open_ns + n_dec * cfg.interval_ns
     k = 0
     next_dec = cfg.open_ns
     timers: deque[_Timer] = deque()
@@ -252,7 +253,7 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
     done = False
     while i < n and not done:
         ts = ts_l[i]
-        if ts >= cfg.close_ns:
+        if ts >= end_ns:
             break
         while True:
             t_timer = timers[0].at if timers else None
@@ -309,14 +310,14 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
     while True:
         t_timer = timers[0].at if timers else None
         t_dec = next_dec if k < n_dec else None
-        if t_timer is not None and t_timer < cfg.close_ns and (t_dec is None or t_timer <= t_dec):
+        if t_timer is not None and t_timer < end_ns and (t_dec is None or t_timer <= t_dec):
             process_timer(timers.popleft())
-        elif t_dec is not None and t_dec < cfg.close_ns:
+        elif t_dec is not None and t_dec < end_ns:
             decide(t_dec)
             next_dec += cfg.interval_ns
         else:
             break
     if ep >= 0 and len(res.ep_pnl_ticks) <= ep:
-        close_episode(cfg.close_ns)
+        close_episode(end_ns)
     res.log_hash = h.hexdigest()
     return res

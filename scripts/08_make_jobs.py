@@ -21,11 +21,13 @@ if a.split == "dev":
     for d in days:
         for s in SYMS:
             lines = ["ppo M2 0 0", "as:0.1:20:0.02 M2 0 0"]
-            for g in (0.01, 0.1, 1.0):
-                for k in (1, 5, 20, 100):
+            for g in (0.1, 1, 10, 100, 1000):
+                for k in (20, 50, 100, 200, 500):
                     lines.append(f"as:{g}:{k}:{sigma[s]:.6f} M2 0 0")
             for k in range(1, 7):
                 lines.append(f"fixed:{k} M2 0 0")
+                for c in (0.1, 0.25, 0.5, 1.0):
+                    lines.append(f"skew:{k}:{c} M2 0 0")
             open(f"{a.out}/{d}_{s}.txt", "w").write("\n".join(lines) + "\n")
 else:
     tuned = json.load(open(a.tuned))
@@ -33,7 +35,8 @@ else:
         for s in SYMS:
             r = regime[s]
             g, k = tuned[r]["as_gamma"], tuned[r]["as_kappa"]
-            strats = ["ppo", "as:0.1:20:0.02", f"as:{g}:{k}:{sigma[s]:.6f}", f"fixed:{tuned[r]['fixed_k']}"]
+            strats = ["ppo", "as:0.1:20:0.02", f"as:{g}:{k}:{sigma[s]:.6f}", f"fixed:{tuned[r]['fixed_k']}",
+                      f"skew:{tuned[r]['skew_k']}:{tuned[r]['skew_c']}"]
             lines = []
             for st in strats:
                 for lat in LATS:
