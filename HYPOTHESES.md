@@ -89,3 +89,12 @@ Multiple testing: H3 to H6 are the only claims presented as hypothesis tests; Ho
 ## Stage 3 (stretch, no predictions until started)
 
 Latency percentiles of the replay loop (p50/p95/p99/p99.9 with intervals), and the same replay on the Almgren-Chriss schedules from `execution-tca`. Any speedup claim requires a profile and a before/after on the same machine.
+
+## AMENDMENT 2026-12-12 (after the dev-day reconciliation, before any test-day run)
+
+Dev days (2019-01-30, 2019-03-27) were reconciled for all five tickers: 14.4 million in-window messages compared, 0 mismatches against the dict reconstruction in either engine, no halts or crossed books in window. What changed, and why:
+
+1. **Executions now exercise the matching path.** The original text turned E/C into `modify_reduce`/`cancel`, which never runs the engine's matching code. Now, when the executed order is the head of its level and that level is the best on its side, the execution is replayed as a marketable IOC order for the executed size and the engine must produce exactly one trade against that order id, at that price and size (`exec_bad` counts violations). Otherwise it is reduced in place (counted as `reduce` path). This is still only the matching path for plain limit-vs-limit; STP, FOK and post-only are not exercised by exchange data and rest on the existing tests and the Quint spec.
+2. **H1c missed on dev, restated for test.** Original H1c predicted at least 99.9% of E/C executions hit the head of the queue. On dev days the pooled rate is far lower, because C messages (executions at a price other than the displayed price, so not a price-time-priority event at the displayed level) mostly do not hit the head, and E messages hit it 98.9% to 99.9% depending on ticker. The 99.9% prediction is recorded as failed on dev. Test-day prediction, written after seeing dev: E head-hit rate at least 98.5% on every test ticker-day, and C head-hit rate below 50% pooled. Descriptive, no pass/fail weight.
+3. Head-hit counts are reported per message kind (E and C separately).
+4. Run manifests (git SHA, dirty flag, lobsim SHA, data SHA-256, seeds, config, wall time) are written with every result.

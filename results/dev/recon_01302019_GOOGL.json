@@ -1,0 +1,46 @@
+{
+ "messages_in_window": 1570134,
+ "compared": 1570133,
+ "matched": 1570133,
+ "match_rate": 1.0,
+ "mismatched": {},
+ "masked": {
+  "seed_message": 1
+ },
+ "kinds": {
+  "A": 729541,
+  "D": 715424,
+  "U": 113673,
+  "F": 1817,
+  "E": 9485,
+  "C": 32,
+  "X": 162
+ },
+ "non_book": {
+  "P": 5060
+ },
+ "resyncs": 0,
+ "head_hits": {
+  "E": 9474,
+  "C": 31
+ },
+ "head_misses": {
+  "E": 11,
+  "C": 1
+ },
+ "exec_paths": {
+  "cy:match": 9505,
+  "py:match": 9505,
+  "cy:reduce": 12,
+  "py:reduce": 12
+ },
+ "exec_bad": 0,
+ "head_disagree": 0,
+ "unknown_ref": 0,
+ "seed_orders": 117,
+ "day": "01302019",
+ "symbol": "GOOGL",
+ "events_total": 1640196,
+ "wall_s": 164.2,
+ "first_divergences": []
+}

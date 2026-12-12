@@ -29,6 +29,7 @@ EVENT_DTYPE = np.dtype(
     ]
 )
 
+FIELDS = ("ts", "kind", "loc", "ref", "ref2", "shares", "price", "side", "aux")
 Events = npt.NDArray[np.void]
 
 
@@ -67,7 +68,7 @@ def iter_events(
             buf = np.frombuffer(data, dtype=np.uint8)
             pos = 0
             while True:
-                cols = {name: np.empty(ROW_CAP, dtype=EVENT_DTYPE[name]) for name in EVENT_DTYPE.names}
+                cols = {name: np.empty(ROW_CAP, dtype=EVENT_DTYPE[name]) for name in FIELDS}
                 pos, rows, seen = _itch.parse_chunk(
                     buf, pos, want, cols["ts"], cols["kind"], cols["loc"], cols["ref"],
                     cols["ref2"], cols["shares"], cols["price"], cols["side"], cols["aux"],
@@ -77,7 +78,7 @@ def iter_events(
                     stats.rows += rows
                 if rows:
                     out = np.empty(rows, dtype=EVENT_DTYPE)
-                    for name in EVENT_DTYPE.names:
+                    for name in FIELDS:
                         out[name] = cols[name][:rows]
                     yield out
                 if rows < ROW_CAP:

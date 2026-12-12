@@ -1,0 +1,2 @@
+{'day': '03272019', 'symbol': 'MSFT', 'events_total': 2135613, 'messages_in_window': 2109454, 'compared': 2109453, 'matched': 2109453, 'mismatched': {}, 'masked': {'seed_message': 1}, 'resyncs': 0, 'head_hits': {'E': 48727, 'C': 14}, 'head_misses': {'C': 1176, 'E': 216}, 'exec_paths': {'cy:match': 48741, 'py:match': 48741, 'cy:reduce': 1392, 'py:reduce': 1392}, 'exec_bad': 0, 'head_disagree': 0, 'unknown_ref': 0, 'wall_s': 192.2}
+ALLDONE

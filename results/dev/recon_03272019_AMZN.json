@@ -1,0 +1,45 @@
+{
+ "messages_in_window": 1219724,
+ "compared": 1219723,
+ "matched": 1219723,
+ "match_rate": 1.0,
+ "mismatched": {},
+ "masked": {
+  "seed_message": 1
+ },
+ "kinds": {
+  "E": 22712,
+  "A": 573715,
+  "D": 523176,
+  "F": 2363,
+  "U": 97623,
+  "X": 73,
+  "C": 62
+ },
+ "non_book": {
+  "P": 10871
+ },
+ "resyncs": 0,
+ "head_hits": {
+  "E": 22385,
+  "C": 62
+ },
+ "head_misses": {
+  "E": 326
+ },
+ "exec_paths": {
+  "cy:reduce": 326,
+  "py:reduce": 326,
+  "cy:match": 22447,
+  "py:match": 22447
+ },
+ "exec_bad": 0,
+ "head_disagree": 0,
+ "unknown_ref": 0,
+ "seed_orders": 215,
+ "day": "03272019",
+ "symbol": "AMZN",
+ "events_total": 1279121,
+ "wall_s": 152.6,
+ "first_divergences": []
+}

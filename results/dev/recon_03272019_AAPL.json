@@ -1,0 +1,46 @@
+{
+ "messages_in_window": 1953937,
+ "compared": 1953936,
+ "matched": 1953936,
+ "match_rate": 1.0,
+ "mismatched": {},
+ "masked": {
+  "seed_message": 1
+ },
+ "kinds": {
+  "A": 917570,
+  "F": 2218,
+  "D": 840122,
+  "E": 54057,
+  "U": 136647,
+  "C": 507,
+  "X": 2816
+ },
+ "non_book": {
+  "P": 6833
+ },
+ "resyncs": 0,
+ "head_hits": {
+  "E": 53927,
+  "C": 182
+ },
+ "head_misses": {
+  "E": 130,
+  "C": 325
+ },
+ "exec_paths": {
+  "cy:match": 54109,
+  "py:match": 54109,
+  "cy:reduce": 455,
+  "py:reduce": 455
+ },
+ "exec_bad": 0,
+ "head_disagree": 0,
+ "unknown_ref": 0,
+ "seed_orders": 380,
+ "day": "03272019",
+ "symbol": "AAPL",
+ "events_total": 2010138,
+ "wall_s": 190.1,
+ "first_divergences": []
+}

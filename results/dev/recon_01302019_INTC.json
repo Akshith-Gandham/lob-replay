@@ -1,0 +1,46 @@
+{
+ "messages_in_window": 1149640,
+ "compared": 1149639,
+ "matched": 1149639,
+ "match_rate": 1.0,
+ "mismatched": {},
+ "masked": {
+  "seed_message": 1
+ },
+ "kinds": {
+  "A": 539669,
+  "F": 1690,
+  "U": 67028,
+  "D": 506902,
+  "E": 27528,
+  "X": 6224,
+  "C": 599
+ },
+ "non_book": {
+  "P": 2586
+ },
+ "resyncs": 0,
+ "head_hits": {
+  "E": 27433,
+  "C": 10
+ },
+ "head_misses": {
+  "C": 589,
+  "E": 95
+ },
+ "exec_paths": {
+  "cy:match": 27443,
+  "py:match": 27443,
+  "cy:reduce": 684,
+  "py:reduce": 684
+ },
+ "exec_bad": 0,
+ "head_disagree": 0,
+ "unknown_ref": 0,
+ "seed_orders": 260,
+ "day": "01302019",
+ "symbol": "INTC",
+ "events_total": 1165406,
+ "wall_s": 117.7,
+ "first_divergences": []
+}
