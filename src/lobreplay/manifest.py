@@ -25,7 +25,7 @@ def git_state(cwd: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def data_sha256(day: str, checksums: Path = ROOT / "data" / "checksums.txt") -> str:
+def data_sha256(day: str, checksums: Path = ROOT / "docs" / "data_checksums.txt") -> str:
     """SHA-256 of the raw ITCH file for `day` (MMDDYYYY) from the recorded checksum list."""
     for line in checksums.read_text().splitlines():
         digest, _, name = line.partition("  ")

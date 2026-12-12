@@ -61,3 +61,7 @@ What this gives and costs:
 - There is no LOBSTER-style snapshot file, so Stage 1 cannot be "match LOBSTER's orderbook file". It becomes: (a) Cython engine vs `reference.py` vs an independent third-party reconstruction (itch-book or similar) on the same messages, (b) ITCH self-consistency checks the engine must satisfy (execution hits the order at the front of its level at its price, executed size <= resting size, no crossed book outside auctions, replace semantics), (c) every disagreement classified. This is weaker as ground truth than an exchange-published snapshot and must be described that way.
 - I need a streaming ITCH 5.0 parser (spec PDF is public, 1.2 MB). Plan: Cython, filter to a chosen ticker set by stock-locate, write per-ticker per-day parquet. Not committed; checksums only.
 - Download needs the user's explicit OK per the project rules: 7 files, about 31 GB, from emi.nasdaq.com, 322 GB free on P:.
+
+## Acquired data (2026-12-12)
+
+Seven files downloaded from `emi.nasdaq.com/ITCH/Nasdaq ITCH/`; the server's `.md5sum` files return 404, so integrity is `gzip -t` (all seven pass) plus the SHA-256 values in `docs/data_checksums.txt`. Sizes match the directory listing. All five fixed tickers (AAPL, MSFT, INTC, AMZN, GOOGL) are present on all seven days. The extraction keeps messages for those five stock locates only (`scripts/02_extract.py`); each day has 150 to 420 million messages in total and 4.5 to 8 million kept rows. Raw files and extracted arrays are not committed.
