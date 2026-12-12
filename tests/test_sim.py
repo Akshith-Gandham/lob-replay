@@ -29,9 +29,9 @@ def ex(ts, ref, shares):
 BASE = [add(1, 1, "B", 5, 1_000_000), add(2, 2, "S", 5, 1_000_200)]
 
 
-def cfg(model, lat=0, **kw):
+def cfg(model, lat=0, max_inv=20, **kw):
     return SimConfig(model=model, latency_ns=lat, open_ns=10 * NS, close_ns=14 * NS,
-                     interval_ns=NS, episode_len=2, **kw)
+                     interval_ns=NS, episode_len=2, max_inv=max_inv, **kw)
 
 
 def day(extra):
@@ -78,3 +78,15 @@ def test_dropped_notifications_are_repaired_by_reconciliation():
     r = run_day(evs, FixedOffset(1), cfg("M2", drop_prob=1.0, recon_every=1))
     assert r.dropped_notifications >= 1 and r.recon_fixes >= 1
     assert r.state_mismatch_after_recon == 0
+
+
+def test_inventory_stop_marks_at_stop_time_and_ends_quoting():
+    rows = []
+    for j in range(4):
+        rows.append(add(10 * NS + j * NS + 100_000_000, 100 + j, "B", 1, 1_000_000))
+        rows.append(ex(10 * NS + j * NS + 500_000_000, 100 + j, 1))
+    c = SimConfig(model="M0", open_ns=10 * NS, close_ns=14 * NS, interval_ns=NS, episode_len=4, max_inv=2)
+    r = run_day(day(rows), FixedOffset(1), c)
+    assert r.ep_stopped == [True]
+    assert len(r.fills) == 3
+    assert abs(r.ep_alive_s[0] - 2.5) < 1e-6

@@ -59,6 +59,7 @@ class DayResult:
     ep_inv_end: list[int] = field(default_factory=list)
     ep_fills: list[int] = field(default_factory=list)
     ep_stopped: list[bool] = field(default_factory=list)
+    ep_alive_s: list[float] = field(default_factory=list)
     fills: list[Fill] = field(default_factory=list)
     rejected_quotes: int = 0
     quotes_sent: int = 0
@@ -117,6 +118,9 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
     cash = 0.0
     ep = -1
     stopped = False
+    stop_pnl = 0.0
+    stop_at = 0
+    ep_start = 0
     ep_fill_n = 0
     prev_mid: float | None = None
     last_sign = 0
@@ -134,7 +138,12 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
         nonlocal inv, cash, believed
         m = _mid(ref)
         mark = m if m is not None else 0.0
-        res.ep_pnl_ticks.append((cash + inv * mark) / TICK)
+        if stopped:
+            res.ep_pnl_ticks.append(stop_pnl)
+            res.ep_alive_s.append((stop_at - ep_start) / NS)
+        else:
+            res.ep_pnl_ticks.append((cash + inv * mark) / TICK)
+            res.ep_alive_s.append((at - ep_start) / NS)
         res.ep_inv_end.append(inv)
         res.ep_fills.append(ep_fill_n)
         res.ep_stopped.append(stopped)
@@ -180,11 +189,12 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
                 believed += 1 if t.side == BUY else -1
 
     def decide(at: int) -> None:
-        nonlocal k, ep, stopped, ep_fill_n, prev_mid, last_sign, last_spread, believed
+        nonlocal k, ep, stopped, ep_fill_n, prev_mid, last_sign, last_spread, believed, ep_start
         if k % ep_len == 0:
             if ep >= 0:
                 close_episode(at)
             ep += 1
+            ep_start = at
             stopped = False
             ep_fill_n = 0
             last_spread = 2 * 0.01
@@ -197,11 +207,6 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
             believed = inv
             if believed != inv:
                 res.state_mismatch_after_recon += 1
-        if not stopped and abs(inv) > cfg.max_inv:
-            stopped = True
-            for s in (BUY, SELL):
-                trackers[s].clear()
-                quote[s] = None
         m = _mid(ref)
         if not stopped and m is not None:
             bo, ao = strat.act(make_obs())
@@ -223,7 +228,7 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
         k += 1
 
     def handle_fill(side: int, price: int, ts: int, mid_before: float) -> None:
-        nonlocal inv, cash, ep_fill_n
+        nonlocal inv, cash, ep_fill_n, stopped, stop_pnl, stop_at
         inv += 1 if side == BUY else -1
         cash += -price if side == BUY else price
         ep_fill_n += 1
@@ -231,6 +236,16 @@ def run_day(ev: Events, strat: Strategy, cfg: SimConfig) -> DayResult:
         quote[side] = None
         timers.append(_Timer(ts + lat, "notify", side, price))
         h.update(f"F{ts}:{side}:{price}".encode())
+        if not stopped and abs(inv) > cfg.max_inv:
+            stopped = True
+            stop_at = ts
+            stop_pnl = (cash + inv * mid_before) / TICK
+            for s in (BUY, SELL):
+                trackers[s].clear()
+                quote[s] = None
+                pending[s] = None
+            timers.clear()
+            h.update(f"S{ts}".encode())
 
     n = len(ts_l)
     i = 0
