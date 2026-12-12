@@ -1,3 +1,0 @@
-{'day': '01302020', 'locates': {'AAPL': 13, 'AMZN': 398, 'GOOGL': 3461, 'INTC': 4190, 'MSFT': 5294}, 'missing': [], 'messages': 423285709, 'rows': 7758991, 'bytes_gz': 12952050754, 'wall_s': 160.6}{{'day': '12302019', 'locates': {'AAPL': 13, 'AMZN': 393, 'GOOGL': 3459, 'INTC': 4184, 'MSFT': 5291}, 'missing': [], 'messages': 268744780, 'rows': 4818450, 'bytes_gz': 8251407909, 'wall_s': 96.2}
-
-ALLDONE
