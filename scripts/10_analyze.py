@@ -25,15 +25,18 @@ for f in sorted(glob.glob(f"{a.dir}/*.json")):
         elif sp.startswith("fixed:"): lab = "fixed_tuned"
         else: lab = "skew_tuned"
         ep = np.array(r["ep_pnl"])
+        if lab == "ppo" and r["model"] == "M2" and r["latency_ns"] == 0:
+            ppo_eps.setdefault(REG[m["symbol"]], []).extend(ep.tolist())
         rows.append(dict(day=m["day"], symbol=m["symbol"], regime=REG[m["symbol"]], strat=lab, model=r["model"], lat=r["latency_ns"], seed=r["seed"],
                          fills=r["n_fills"], eps=len(ep), fph=r["n_fills"] / (len(ep) * 1000 / 3600), cap=r["spread_capture"], as1=r["as1"], as10=r["as10"], as60=r["as60"],
                          pnl=float(ep.mean()), pnl_sd=float(ep.std(ddof=1)) if len(ep) > 1 else np.nan,
-                         stop=float(np.mean(r["ep_stopped"])), alive=float(np.mean(r["ep_alive"])), rej=r["rejected"]))
+                         alive_total=float(np.sum(r["ep_alive"])), stop=float(np.mean(r["ep_stopped"])), alive=float(np.mean(r["ep_alive"])), rej=r["rejected"]))
 df = pd.DataFrame(rows)
 dup = df[(df.strat == "fixed1") & (df.regime == "tight")].copy()
 dup["strat"] = "fixed_tuned"
 df = pd.concat([df, dup], ignore_index=True)
 df["net10"] = df["cap"] + df["as10"]
+df["fpa"] = df["fills"] / df["alive_total"]
 # average the M3 seeds first
 key = ["day", "symbol", "regime", "strat", "model", "lat"]
 df = df.groupby(key, as_index=False).mean(numeric_only=True)
@@ -74,7 +77,7 @@ out = {"git": sorted(shas), "n_days": len(days), "days": days}
 tab = []
 for (reg, st, mo, la), sub in df.groupby(["regime", "strat", "model", "lat"]):
     rec = dict(regime=reg, strat=st, model=mo, lat=int(la))
-    for col in ("fph", "cap", "as10", "as60", "net10", "pnl", "stop", "alive", "fills"):
+    for col in ("fph", "fpa", "cap", "as10", "as60", "net10", "pnl", "stop", "alive", "fills"):
         mean, lo, hi = boot_ci(day_level(sub, col))
         rec[col] = mean; rec[col + "_lo"] = lo; rec[col + "_hi"] = hi
     tab.append(rec)
@@ -86,9 +89,11 @@ for reg in ("tight", "wide"):
     s = df[(df.strat == "fixed1") & (df.lat == 0) & (df.regime == reg)]
     p = s.pivot_table(index=["day", "symbol"], columns="model", values="fills")
     ratio = (p["M2"] / p["M0"]).dropna()
+    pa = s.pivot_table(index=["day", "symbol"], columns="model", values="fpa")
+    ratio_alive = (pa["M2"] / pa["M0"]).dropna()
     perday = ratio.groupby(level=0).median()
     thr_ok = (perday < 0.5) if reg == "tight" else (perday > 0.8)
-    h3[reg] = dict(median=float(ratio.median()), per_ticker_day=ratio.round(3).to_dict().__repr__(), days_meeting=int(thr_ok.sum()), n_days=len(perday),
+    h3[reg] = dict(median=float(ratio.median()), median_per_alive_second=float(ratio_alive.median()), min_per_alive_second=float(ratio_alive.min()), max_per_alive_second=float(ratio_alive.max()), per_ticker_day=ratio.round(3).to_dict().__repr__(), days_meeting=int(thr_ok.sum()), n_days=len(perday),
                    p_signflip=float(0.5 ** len(perday)) if thr_ok.all() else float("nan"))
 res["H3"] = h3
 # H4: tight, as10 under M2 vs M0, ppo and as_tuned
@@ -108,9 +113,9 @@ for reg in ("tight", "wide"):
         o = s[s.strat == other].groupby("day")["pnl"].mean().reindex(days)
         dd = (ppo - o)
         h5[f"{reg}:ppo-{other}"] = dict(day_diffs=dd.round(2).to_dict(), ci=boot_ci(dd.values), p_ppo_better=signflip_p(dd.values, True))
-    allp = s[s.strat == "ppo"]
-    h5[f"{reg}:ppo_ratio_pooled"] = float(allp["pnl"].mean() / allp["pnl"].std(ddof=1)) if len(allp) > 1 else np.nan
-    h5[f"{reg}:ppo_ratio_day_level"] = boot_ci((allp.groupby("day")["pnl"].mean() / allp.groupby("day")["pnl"].std(ddof=1)).reindex(days).values)
+    e = np.array(ppo_eps[reg])
+    h5[f"{reg}:ppo_ratio_episode_level"] = float(e.mean() / e.std(ddof=1))
+    h5[f"{reg}:ppo_n_episodes"] = int(len(e))
 res["H5"] = h5
 # H6: latency effect on net10 per fill, M2
 h6 = {}

@@ -21,7 +21,7 @@ for f in sorted(glob.glob("results/stage2_dev/*.json")):
 out, table = {}, {}
 for reg in ("tight", "wide"):
     full = {s: float(np.mean(v)) for s, v in cells[reg].items() if len(v) == (6 if reg == "tight" else 4)}
-    elig = {s: v for s, v in full.items() if min(fills[reg][s]) >= 50}
+    elig = {s: v for s, v in full.items() if np.mean(fills[reg][s]) >= 50}
     relaxed = []
     for fam in ("as:", "fixed:", "skew:"):
         if not any(s.startswith(fam) and s != "as:0.1:20:0.02" for s in elig):
@@ -38,7 +38,7 @@ for reg in ("tight", "wide"):
                     skew_k=int(best_sk.split(":")[1]), skew_c=float(best_sk.split(":")[2]),
                     as_dev_pnl=as_c[best_as], fixed_dev_pnl=fx[best_fx], skew_dev_pnl=sk[best_sk],
                     eligible_as=len(as_c), eligible_fixed=len(fx), eligible_skew=len(sk), fill_minimum_dropped_for=relaxed)
-    table[reg] = {s: {"mean_ep_pnl": float(np.mean(v)), "min_fills": min(fills[reg][s])} for s, v in sorted(cells[reg].items())}
+    table[reg] = {s: {"mean_ep_pnl": float(np.mean(v)), "mean_fills": float(np.mean(fills[reg][s]))} for s, v in sorted(cells[reg].items())}
 out["manifest"] = manifest("tuned", {}, {}, [0], time.time() - t0)
 out["dev_table"] = table
 json.dump(out, open("results/tuned.json", "w"), indent=1)
