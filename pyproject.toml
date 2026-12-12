@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "Cython>=3.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lobreplay"
+version = "0.1.0"
+description = "Replay exchange order-level data through a matching engine; queue-position and latency sensitivity of a market maker"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Akshith Gandham" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "pyarrow>=15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.92", "mypy>=1.8", "ruff>=0.4", "pandas-stubs", "matplotlib>=3.8"]
+rl = ["stable-baselines3>=2.3", "gymnasium>=0.29", "torch>=2.0", "pyyaml>=6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+extend-exclude = ["*.pyx"]
+
+[tool.mypy]
+strict = true
+files = ["src/lobreplay"]
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "lobsim.*", "lobreplay._itch"]
+ignore_missing_imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/**" = ["ALL"]
+"tests/**" = ["ALL"]
