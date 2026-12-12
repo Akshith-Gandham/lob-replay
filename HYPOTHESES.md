@@ -144,3 +144,11 @@ A dev sanity run (fixed 2-tick quotes, MSFT 2019-03-27) showed M4 filling more o
 - By construction the fill sets satisfy M4 contained in M2 contained in M0 for the same quote path (the invariant listed under known-answer check 2).
 
 The dev selection run before this change is discarded and redone on the corrected code (it used M2 without the through-trade rule).
+
+## AMENDMENT 2026-12-12 (second dev selection, on the corrected queue models; supersedes the numbers in the previous selection amendment)
+
+The rerun after the through-trade fix changed the picture, notably in `wide`: quotes inside a 50-tick spread are the best price, so any execution at a worse price proves they would have been hit first. Fills in `wide` rose from 13 to about 1,500 per ticker-day, every `wide` cell is now eligible (the fill-minimum fallback was not needed), and `wide` dev P&L is large and negative for every strategy (about -1,700 ticks per episode) because those fills are overwhelmingly adverse. Dev selection, from `results/tuned.json`:
+
+- `tight`: A-S gamma 1, kappa 100 (dev -14.0 ticks/episode); fixed k = 1 (-18.5); skew k = 2, c = 0.1 (-65.3). PPO -7.7, as-trained A-S -8.7. A cell with 8 fills and +2.3 (fixed 4) was ineligible under the 50-fill minimum.
+- `wide`: A-S gamma 0.1, kappa 20 (-1,835); fixed k = 6 (-1,695); skew k = 6, c = 0.1 (-1,680). PPO -2,052, as-trained A-S -1,732.
+- On `tight` dev every strategy is negative or indistinguishable from 0 on two days; the selected cells are the least-bad, not profitable ones. This is recorded before the test days are touched.
