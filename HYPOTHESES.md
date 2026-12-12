@@ -174,3 +174,10 @@ A blind auditor (given only code, results and this file) found that `sim.py` map
 - **Selection rule change (audit finding 2):** the 50-fill minimum was applied to the weakest of six dev ticker-days, which forced the tuning toward the most aggressive offsets. New rule: a cell is eligible if its mean fills per ticker-day within the regime is at least 50. Objective unchanged (mean marked episode P&L under M2, latency 0 on dev).
 - **Analysis changes (audit findings 3 and 4):** H5(a) is computed at episode level (mean over std of all episode P&Ls pooled over test ticker-days), not over ticker-day means; H3 is reported both as raw fills and as fills per second alive, because the inventory stop truncates episodes sooner under optimistic models; wide-regime M2/M0 near 1 is stated as a property of through-trade fills for quotes inside a wide spread, not as evidence about queue position.
 - **Known limitations recorded now (audit findings 5 and 7):** Stage 2 replays against the independent dictionary book, not the Cython engine; Stage 1 validates the engines, not the replay. Strategy observations (mid change, trade sign) are not delayed by latency, only orders, cancels and fill notifications.
+
+## AMENDMENT 2026-12-12 (third dev selection, on the symmetric quote mapping and pooled fill minimum; supersedes the second; recorded before the rerun on test days)
+
+`results/tuned.json`, selected on the two dev days only:
+- `tight`: A-S gamma 0.1, kappa 20 with per-ticker sigma (dev -11.4 ticks/episode); fixed k = 4 (-9.3); skew k = 6, c = 0.5 (-7.8).
+- `wide`: A-S gamma 0.1, kappa 20 (-1,867); fixed k = 6 (-1,712); skew k = 6, c = 0.1 (-1,714).
+- Every dev cell in both regimes has negative mean P&L; the selected cells are the least bad. The tuned `tight` baselines are now wide-offset, low-fill cells, so PPO is no longer compared against a forced-aggressive baseline; `fixed:1` stays in the scored set as the 1-tick reference.
