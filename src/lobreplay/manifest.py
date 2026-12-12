@@ -17,11 +17,15 @@ def _git(args: list[str], cwd: Path) -> str:
     return out.stdout.strip()
 
 
+CODE_PATHS = ["src", "scripts", "tests", "heldout", "specs", "pyproject.toml", "setup.py"]
+
+
 def git_state(cwd: Path = ROOT) -> dict[str, Any]:
-    """Short SHA and whether the working tree has uncommitted changes."""
+    """Short SHA and whether code paths have uncommitted changes (docs and results are ignored)."""
+    paths = [p for p in CODE_PATHS if (cwd / p).exists()] or ["."]
     return {
         "git_sha": _git(["rev-parse", "--short", "HEAD"], cwd),
-        "dirty": bool(_git(["status", "--porcelain", "--untracked-files=no"], cwd)),
+        "dirty": bool(_git(["status", "--porcelain", "--untracked-files=no", "--", *paths], cwd)),
     }
 
 

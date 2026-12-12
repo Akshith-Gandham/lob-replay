@@ -37,6 +37,8 @@ else:
             g, k = tuned[r]["as_gamma"], tuned[r]["as_kappa"]
             strats = ["ppo", "as:0.1:20:0.02", f"as:{g}:{k}:{sigma[s]:.6f}", f"fixed:{tuned[r]['fixed_k']}",
                       f"skew:{tuned[r]['skew_k']}:{tuned[r]['skew_c']}"]
+            if "fixed:1" not in strats:
+                strats.append("fixed:1")
             lines = []
             for st in strats:
                 for lat in LATS:

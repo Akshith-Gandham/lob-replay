@@ -13,11 +13,20 @@ for f in sorted(glob.glob("results/stage2_dev/*.json")):
         if r["model"] != "M2" or r["latency_ns"] != 0:
             continue
         reg = regime[m["symbol"]]
-        cells[reg][r["strategy"]].append(float(np.mean(r["ep_pnl"])))
-        fills[reg][r["strategy"]].append(r["n_fills"])
+        key = r["strategy"]
+        if key.startswith("as:") and key != "as:0.1:20:0.02":
+            key = ":".join(key.split(":")[:3])
+        cells[reg][key].append(float(np.mean(r["ep_pnl"])))
+        fills[reg][key].append(r["n_fills"])
 out, table = {}, {}
 for reg in ("tight", "wide"):
-    elig = {s: float(np.mean(v)) for s, v in cells[reg].items() if min(fills[reg][s]) >= 50 and len(v) == (6 if reg == "tight" else 4)}
+    full = {s: float(np.mean(v)) for s, v in cells[reg].items() if len(v) == (6 if reg == "tight" else 4)}
+    elig = {s: v for s, v in full.items() if min(fills[reg][s]) >= 50}
+    relaxed = []
+    for fam in ("as:", "fixed:", "skew:"):
+        if not any(s.startswith(fam) and s != "as:0.1:20:0.02" for s in elig):
+            relaxed.append(fam)
+            elig.update({s: v for s, v in full.items() if s.startswith(fam) and s != "as:0.1:20:0.02"})
     as_c = {s: v for s, v in elig.items() if s.startswith("as:") and s != "as:0.1:20:0.02"}
     fx = {s: v for s, v in elig.items() if s.startswith("fixed:")}
     sk = {s: v for s, v in elig.items() if s.startswith("skew:")}
@@ -28,7 +37,7 @@ for reg in ("tight", "wide"):
     out[reg] = dict(as_gamma=float(g), as_kappa=float(k), fixed_k=int(best_fx.split(":")[1]),
                     skew_k=int(best_sk.split(":")[1]), skew_c=float(best_sk.split(":")[2]),
                     as_dev_pnl=as_c[best_as], fixed_dev_pnl=fx[best_fx], skew_dev_pnl=sk[best_sk],
-                    eligible_as=len(as_c), eligible_fixed=len(fx), eligible_skew=len(sk))
+                    eligible_as=len(as_c), eligible_fixed=len(fx), eligible_skew=len(sk), fill_minimum_dropped_for=relaxed)
     table[reg] = {s: {"mean_ep_pnl": float(np.mean(v)), "min_fills": min(fills[reg][s])} for s, v in sorted(cells[reg].items())}
 out["manifest"] = manifest("tuned", {}, {}, [0], time.time() - t0)
 out["dev_table"] = table

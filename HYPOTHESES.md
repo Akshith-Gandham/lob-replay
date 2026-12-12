@@ -124,3 +124,13 @@ Written after seeing dev-day results of a first grid. Nothing on test days has b
    - Selection per regime and family by the rule in the earlier amendment (mean marked episode P&L under M2 at zero latency on the two dev days, at least 50 fills per dev ticker-day).
    - PPO stays untuned on real data. The as-trained A-S (gamma 0.1, kappa 20, sigma 0.02) is kept as the repository's own baseline.
 3. **Strategies in the scored comparison:** PPO, A-S as trained, A-S tuned, fixed tuned, skew tuned.
+
+## AMENDMENT 2026-12-12 (dev selection done, before any test-day Stage 2 run)
+
+1. **Fill-minimum fallback.** In the `wide` regime no cell reached 50 fills on every dev ticker-day (those names fill 15 to 70 times a day), so the eligibility rule left nothing to select. Rule added: if no cell of a family is eligible in a regime, the minimum is dropped for that family in that regime and the best cell by the same objective is taken; the selection output records which families were relaxed. Written after seeing that the rule was empty; the threshold itself was not tuned.
+2. **Selected on dev (two days, noisy, recorded verbatim in `results/tuned.json`):**
+   - `tight`: A-S gamma 0.1, kappa 50 (offsets equal fixed 2 ticks; dev P&L 25.7 ticks per episode); fixed k = 2; skew k = 2, c = 0.1 (eligible cell, dev P&L -11.0; a skew cell with 30 fills had 18.3 and was excluded by the minimum).
+   - `wide`: A-S gamma 0.1, kappa 20 (equal to the as-trained A-S: offsets 5 ticks); fixed k = 5; skew k = 5, c = 0.1; all with a dev mean of 80.2 ticks per episode on 13 to 35 fills, which is not distinguishable from noise.
+   - Dev reference: PPO -1.1 (tight), -73.5 (wide); as-trained A-S 2.6 (tight), 80.2 (wide).
+3. **H3 clarification.** "Dev-tuned A-S at 1-tick offsets" is not a defined strategy when the tuned A-S sits at 2 or 5 ticks. H3 is evaluated for every strategy, and `fixed:1` is added to the scored set as the 1-tick reference. The primary H3 reading is the fixed 1-tick strategy.
+4. Manifests mark a run dirty only if code paths (src, scripts, tests, heldout, specs, pyproject.toml, setup.py) have uncommitted changes.
