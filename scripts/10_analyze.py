@@ -30,6 +30,9 @@ for f in sorted(glob.glob(f"{a.dir}/*.json")):
                          pnl=float(ep.mean()), pnl_sd=float(ep.std(ddof=1)) if len(ep) > 1 else np.nan,
                          stop=float(np.mean(r["ep_stopped"])), alive=float(np.mean(r["ep_alive"])), rej=r["rejected"]))
 df = pd.DataFrame(rows)
+dup = df[(df.strat == "fixed1") & (df.regime == "tight")].copy()
+dup["strat"] = "fixed_tuned"
+df = pd.concat([df, dup], ignore_index=True)
 df["net10"] = df["cap"] + df["as10"]
 # average the M3 seeds first
 key = ["day", "symbol", "regime", "strat", "model", "lat"]
