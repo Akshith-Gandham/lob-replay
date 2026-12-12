@@ -29,3 +29,17 @@ U2 `LOBReplay` replays real exchange message data (LOBSTER free samples) through
 3. **Offsets are in ticks from mid, and the quote is 1 share.** On wide-spread tickers this quotes inside the spread. Results are split by spread regime.
 4. **lob-simulator README discrepancy is resolved.** Re-running `default.yaml`, 50,000 steps, seed 42 at HEAD gives P&L 85.2 and informed drift 0.018/0.017/0.060. The README's 99.42 and 0.031/0.089/0.142 matched nothing and are replaced (local commit 55ef9fa in `lob-simulator`, not pushed). The committed `results/summary.json` (P&L 508.1, 24,641 fills) matches the drifts but not the P&L; across-seed sd is about 85 so the P&L difference is plausible variation from an earlier build, but I did not establish which.
 5. **Data not yet in hand.** See `DATA_INVENTORY.md`.
+
+## AMENDMENT 2026-12-12 (later): Quint and the simulation harness are back in, narrowed
+
+The user decided to keep both. Dropping them was my recommendation, not a constraint. Each now has a job I can measure and a kill criterion.
+
+**Quint spec (`specs/lob_matching.qnt`).** What it can check that the existing tests cannot: exhaustive small-scope coverage. Hypothesis samples random streams; a bounded model check enumerates every operation sequence up to length N over a small universe (2 to 3 prices, 2 sizes, 2 traders, all TIF x post-only x STP combinations) and checks four invariants on every reachable state: quantity conservation, FOK all-or-nothing, no self-trade under any STP mode, no crossed book. Spec traces (ITF) then drive both `_book.pyx` and `reference.py` as model-based conformance tests.
+- Limits to state in the README: the spec is written by the same person who wrote the engine semantics, so it checks internal consistency and exhaustiveness, not that the semantics match any exchange. Bounded depth is not a proof.
+- Kill criterion (pre-registered in HYPOTHESES.md): if after a fixed budget of 2 working days the spec does not run under `quint` at depth >= 6, it is dropped and the README says so. A clean run is reported as "no counterexample up to depth N, S states", never as verified correct.
+- Quint needs Node; `node` and `npm` availability is checked first.
+
+**Simulation harness (`src/lobreplay/sim.py`).** It is the Stage 2 engine, not a separate deliverable: a single-threaded event loop with one seeded PRNG that replays the exchange stream, delays my quotes and cancels by a latency draw, and can drop or reorder fill notifications and disconnect the strategy, with an order-state reconciliation check after each fault. What I measure: (a) two runs with the same seed are byte-identical in the event log (test), (b) strategy-side order state equals engine order state after every injected fault (invariant, counted), (c) the latency sweep is produced by this loop.
+- Kill criterion: if the reconciliation invariant cannot be stated precisely enough to test, the fault-injection part is cut and only the latency loop stays.
+
+**ASan/UBSan** remains dropped unless time allows, and nothing is claimed about it.
