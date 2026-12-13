@@ -1,0 +1,65 @@
+{
+ "metrics": {
+  "dev": {
+   "messages": 15023679,
+   "compared": 15023669,
+   "mismatched": 0,
+   "exec_bad": 0,
+   "unknown_ref": 0,
+   "resyncs": 0,
+   "cy_match": 375354,
+   "py_match": 375354,
+   "eh": 374481,
+   "em": 2394,
+   "ch": 873,
+   "cm": 3649,
+   "ticker_days": 10,
+   "e_head_hit": 0.9936477611940299,
+   "c_head_hit": 0.1930561698363556,
+   "min_e_head_hit_ticker_day": 0.9842447026657553
+  },
+  "test": {
+   "messages": 25327276,
+   "compared": 25327251,
+   "mismatched": 0,
+   "exec_bad": 0,
+   "unknown_ref": 0,
+   "resyncs": 0,
+   "cy_match": 714723,
+   "py_match": 714723,
+   "eh": 712465,
+   "em": 6407,
+   "ch": 2258,
+   "cm": 6935,
+   "ticker_days": 25,
+   "e_head_hit": 0.9910874258560634,
+   "c_head_hit": 0.24562166866093768,
+   "min_e_head_hit_ticker_day": 0.9688062213452499
+  },
+  "heldout": {
+   "cases": 151,
+   "n_determined": 121,
+   "n_ambiguous": 30,
+   "cy_fail_determined": 0,
+   "py_fail_determined": 0,
+   "cy_fail_ambiguous": 1
+  }
+ },
+ "manifest": {
+  "run_id": "summaries",
+  "git_sha": "7110891",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {},
+  "data_sha256": {},
+  "seeds": [
+   0
+  ],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 0.0
+ }
+}
