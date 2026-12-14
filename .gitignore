@@ -9,3 +9,5 @@ build/
 .pytest_cache/
 logs/
 tools/quint/node_modules/
+_apalache-out/
+logs/
