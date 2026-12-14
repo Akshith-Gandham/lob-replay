@@ -152,7 +152,7 @@
  },
  "manifest": {
   "run_id": "stage2_analysis",
-  "git_sha": "33d2b94",
+  "git_sha": "0fadb1f",
   "dirty": false,
   "lobsim": {
    "git_sha": "8593966",
@@ -169,6 +169,6 @@
   ],
   "python_version": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 39.3
+  "wall_seconds": 40.1
  }
 }

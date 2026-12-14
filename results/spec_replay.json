@@ -1,0 +1,47 @@
+{
+ "metrics": {
+  "traces": 3000,
+  "transitions": 30000,
+  "mismatches": {
+   "cy": 0,
+   "py": 0
+  },
+  "first": [],
+  "kinds": {
+   "post": 2570,
+   "gtc": 2563,
+   "ioc": 2651,
+   "cancel": 12960,
+   "modify": 4220,
+   "fok": 2520,
+   "market": 2516
+  },
+  "stp": {
+   "cancel_both": 773,
+   "cancel_newest": 746,
+   "none": 747,
+   "cancel_oldest": 734
+  },
+  "distinct_states_full": 13911,
+  "distinct_states_book_nextid_stp": 4092
+ },
+ "manifest": {
+  "run_id": "spec_replay",
+  "git_sha": "0fadb1f",
+  "dirty": false,
+  "lobsim": {
+   "git_sha": "8593966",
+   "dirty": false
+  },
+  "config": {
+   "traces": "data/itf/*.itf.json"
+  },
+  "data_sha256": {},
+  "seeds": [
+   0
+  ],
+  "python_version": "3.11.12",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "wall_seconds": 11.9
+ }
+}
