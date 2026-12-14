@@ -1,0 +1,16 @@
+lobsim/engine/_book.cpython-312-x86_64-linux-gnu.so
+.......................................................................  [100%]
+71 passed in 3.38s
+--- canary (must be reported as heap-buffer-overflow)
+==660==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000007ba at pc 0x7f72dc92497d bp 0x7ffd16e0ded0 sp 0x7ffd16e0d678
+--- stress: 4 STP modes x 150000 random ops, Cython vs reference
+libasan loaded: True  libubsan loaded: True
+none ok 150000 ops
+cancel_newest ok 150000 ops
+cancel_oldest ok 150000 ops
+cancel_both ok 150000 ops
+--- runtimes
+libasan True libubsan True
+asan symbols in _book.so: 26
+ubsan symbols in _book.so: 13
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

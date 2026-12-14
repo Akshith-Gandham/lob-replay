@@ -18,3 +18,13 @@ export ASAN_OPTIONS=detect_leaks=0:abort_on_error=0
 export UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
 export LD_PRELOAD="$(gcc -print-file-name=libasan.so):$(gcc -print-file-name=libubsan.so)"
 python -m pytest tests/test_engine_basic.py tests/test_engine_depth_queue.py tests/test_engine_differential.py tests/test_engine_events.py tests/test_engine_invariants.py tests/test_engine_matching.py tests/test_engine_modify.py tests/test_engine_orders.py tests/test_engine_stp.py tests/test_golden_fixture.py -q -p no:cacheprovider 2>&1 | tail -15
+echo "--- canary (must be reported as heap-buffer-overflow)"
+cp "$(dirname "$TAR")/sanitize_canary.py" . 2>/dev/null || true
+python sanitize_canary.py 2>&1 | grep -m1 -E "ERROR: AddressSanitizer|canary not detected" || true
+echo "--- stress: 4 STP modes x 150000 random ops, Cython vs reference"
+PYTHONPATH=. python "$(dirname "$TAR")/sanitize_stress.py" 2>&1 | tail -6
+echo "--- runtimes"
+python -c "m=open('/proc/self/maps').read(); print('libasan', 'libasan' in m, 'libubsan', 'libubsan' in m)"
+nm -D lobsim/engine/_book*.so | grep -c __asan | sed 's/^/asan symbols in _book.so: /'
+nm -D lobsim/engine/_book*.so | grep -c __ubsan | sed 's/^/ubsan symbols in _book.so: /'
+gcc --version | head -1
