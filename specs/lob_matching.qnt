@@ -55,7 +55,7 @@ module lob_matching {
   }
 
   pure def runMatch(bk: List[Ord], q: int, a: Agg): MS =
-    range(0, 8).foldl({ bk: bk, q: q, evs: List(), done: false }, (s, _) => stepMatch(s, a))
+    range(0, 4).foldl({ bk: bk, q: q, evs: List(), done: false }, (s, _) => stepMatch(s, a))
 
   pure def canFullyFill(bk: List[Ord], a: Agg, q: int): bool = {
     val active = a.stp != "none" and a.trader != 0
