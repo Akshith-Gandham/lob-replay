@@ -24,7 +24,7 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 src = ["src", "tests", "scripts"]
-extend-exclude = ["*.pyx"]
+extend-exclude = ["*.pyx", "lob-simulator", "tools", "data", "_apalache-out"]
 
 [tool.mypy]
 strict = true
@@ -32,7 +32,7 @@ files = ["src/lobreplay"]
 plugins = []
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "lobsim.*", "lobreplay._itch"]
+module = ["scipy.*", "lobsim.*", "lobreplay._itch", "stable_baselines3.*"]
 ignore_missing_imports = true
 
 [tool.ruff.lint.per-file-ignores]
