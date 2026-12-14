@@ -237,3 +237,8 @@ The S3a timing run could not wait for an idle machine: the unbounded Apalache de
 ## AMENDMENT 2026-12-14 (Apalache interim, written before the repository was made public)
 
 `quint verify --max-steps=6` on the final spec (started 2026-12-13 23:41, no time limit) reports all invariants holding at states 0 to 4 (checked 2026-12-14 00:38) and is working on depth 5. Until it finishes the only claim is "no counterexample up to depth 4"; the 2-day kill criterion (depth 6) has not expired. This entry is replaced by a dated one with the final outcome.
+
+## AMENDMENT 2026-12-14 (Apalache final outcome)
+
+`quint verify --max-steps=6 --invariant=allInvariants` on the final spec (started 2026-12-13 23:41, no time limit) finished at 2026-12-14 15:13 local time with `The outcome is: NoError` and `[ok] No violation found (55949966ms)`, about 15.5 hours of wall clock. All five invariants held at every state from 0 to 6. The H2 depth criterion (depth at least 6, inside the 2-day kill window) is met. The 50,000-state part of H2 is evaluated on simulation traces, as amended earlier. The interim entry above is superseded. The claim is bounded: no counterexample up to depth 6 for the spec's small instance (at most 3 resting orders, prices 1 to 3, quantities 1 to 3, 3 traders, matching loop capped at 4 iterations), not a proof for unbounded books.
+
