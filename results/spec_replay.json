@@ -1,40 +1,54 @@
 {
  "metrics": {
-  "traces": 3000,
-  "transitions": 30000,
+  "traces": 20000,
+  "transitions": 240000,
   "mismatches": {
    "cy": 0,
    "py": 0
   },
   "first": [],
   "kinds": {
-   "post": 2570,
-   "gtc": 2563,
-   "ioc": 2651,
-   "cancel": 12960,
-   "modify": 4220,
-   "fok": 2520,
-   "market": 2516
+   "cancel": 103533,
+   "post": 19855,
+   "market": 19943,
+   "modify": 36732,
+   "fok": 19991,
+   "ioc": 19905,
+   "gtc": 20041
   },
   "stp": {
-   "cancel_both": 773,
-   "cancel_newest": 746,
-   "none": 747,
-   "cancel_oldest": 734
+   "cancel_oldest": 5018,
+   "none": 4938,
+   "cancel_newest": 5051,
+   "cancel_both": 4993
   },
-  "distinct_states_full": 13911,
-  "distinct_states_book_nextid_stp": 4092
+  "events": {
+   "cancel_reject": 91835,
+   "submit": 97315,
+   "rest": 36015,
+   "expire:market": 17695,
+   "modify_reduce": 36732,
+   "expire:fok": 18844,
+   "expire:ioc": 18469,
+   "cancel": 11698,
+   "reject": 2420,
+   "trade": 8491,
+   "stp_cancel_aggressor": 998,
+   "stp_cancel_resting": 1005
+  },
+  "distinct_states_full": 69889,
+  "distinct_states_book_nextid_stp": 18666
  },
  "manifest": {
   "run_id": "spec_replay",
-  "git_sha": "0fadb1f",
+  "git_sha": "fc011d4",
   "dirty": false,
   "lobsim": {
    "git_sha": "8593966",
    "dirty": false
   },
   "config": {
-   "traces": "data/itf/*.itf.json"
+   "traces": "data/itf_big/*.itf.json"
   },
   "data_sha256": {},
   "seeds": [
@@ -42,6 +56,6 @@
   ],
   "python_version": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 11.9
+  "wall_seconds": 987.9
  }
 }

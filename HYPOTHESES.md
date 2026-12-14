@@ -214,3 +214,7 @@ Quint, sanitizer and Stage 3 were added at the user's request after Stage 2 clos
 ## AMENDMENT 2026-12-13 (S3b metric, before any test-day Stage 3 run)
 
 A first look at one dev ticker-day (AAPL 2019-01-30, four starts) showed that shortfall against the arrival mid is dominated by the price drift over the 30 minutes (values from -27 to +35 bps), which has nothing to do with how the schedule sweeps the book. H10 as written would then be decided by drift. Change, made before any test-day output exists: **H10's primary metric is execution cost against the mid at each slice time**, volume-weighted over filled shares, in bps of the arrival mid: sum of filled shares times (average fill price minus slice mid) divided by filled shares times arrival mid. Shortfall against the arrival mid is reported as a descriptive column only, with its spread across starts. H10's prediction and fail rule are otherwise unchanged. H11 uses the same cost definition in dollars.
+
+## AMENDMENT 2026-12-14 (S3a run conditions, before the timing run)
+
+The S3a timing run could not wait for an idle machine: the unbounded Apalache depth-6 check (one JVM, up to 4 GB heap) is still running, and its runtime is unknown. The timing run goes ahead concurrently on a 20-core machine with that JVM and nothing else heavy, and the README states this. The timed call is the replay adapter's call into each engine (engine call plus the Python bookkeeping that is the same for both), not the bare engine call. H8 and H9 and their thresholds are unchanged.
