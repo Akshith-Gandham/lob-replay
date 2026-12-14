@@ -264,8 +264,8 @@
  },
  "manifest": {
   "run_id": "ac_analysis",
-  "git_sha": "7523bac",
-  "dirty": true,
+  "git_sha": "10d174d",
+  "dirty": false,
   "lobsim": {
    "git_sha": "8593966",
    "dirty": false
@@ -277,6 +277,6 @@
   ],
   "python_version": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 0.5
+  "wall_seconds": 0.7
  }
 }
