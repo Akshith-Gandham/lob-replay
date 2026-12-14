@@ -59,7 +59,16 @@ A blind audit (an agent given only the code, results and `HYPOTHESES.md`) found 
 - Stage 1 exercises limit-versus-limit matching only: exchange data contains no STP, FOK, post-only rejection or market orders, so those paths are covered by unit and held-out tests, not by replay. The independent dictionary book and the held-out oracle were written by the same author as the engine.
 - Stage 2 replays against the dictionary book, not the Cython engine. Strategy observations are not delayed by latency (only orders, cancels and fill notifications are). Fill-count ordering M0 >= M2 >= M4 is guaranteed for one quote path but not across runs, because strategies react to fills and the inventory stop truncates episodes.
 - "Sharpe 30" in `rl-market-maker` is mean/std over 50 synthetic episodes, not a time-series Sharpe; no annualised Sharpe is reported here.
-- Not done: the Quint specification of matching rules, sanitizer builds, and Stage 3 (latency percentiles, Almgren-Chriss replay).
+
+## Added later: executable spec, sanitizers, replay timing, Almgren-Chriss schedules
+
+**Quint spec** (`specs/lob_matching.qnt`, 3 prices, 3 sizes, 3 traders, at most 3 resting orders, all TIF and STP modes). The spec is an executable model of the matching rules; its four invariants (quantity conservation, FOK all-or-nothing, no self-trade, no crossed book) were never violated in simulation. 20,000 random traces (240,000 transitions, 8,491 with a trade) were replayed step by step against both engines: 0 mismatches in events or book state including queue order. Mutation check: two of three deliberately broken specs were caught by the invariants; the third passes the invariants and was caught by the replay only at 20,000 traces (21 mismatches), not at 3,000. The symbolic Apalache check reports "no counterexample up to depth N" only; see `HYPOTHESES.md` for N. The spec author is the engine author, so this checks consistency, not agreement with an exchange, and random traces are dominated by cancels.
+
+**Sanitizers** (`docs/SANITIZERS.md`): ASan and UBSan build of the engine in WSL, 71 tests and 600,000 random operations against the reference, no report; leak detection off; the exchange replay itself was not run under them.
+
+**Replay timing** (2 test days, 5 tickers, 8.8M messages per engine, adapter call including Python bookkeeping, taken while a JVM ran in the background): Cython p50 9.2 us, p99.9 293 us; reference p50 27.7 us, p99.9 659 us. The p50 ratio is 2.996 (2.97 to 3.02): the pre-registered "at least 3x" is missed by a hair. Tails are 24 to 32 times the median.
+
+**Almgren-Chriss schedules** replayed on the recorded book (about $200,000 parent buy, 30 minutes, 30 slices, no impact on later flow): execution cost against slice mid rises with front-loading, TWAP 1.09 bps to 1.16 bps at kappa*T = 4 (5 of 5 days, p = 1/32 floor). The effect is small. A temporary-impact slope fitted on two dev days predicts the increase within a factor 1.3 pooled (0.46 to 1.89 by ticker); this is a fit, not independent validation, and costs here are a floor because there is no impact on later flow.
 
 ## Data
 
@@ -69,11 +78,11 @@ Nasdaq TotalView-ITCH 5.0 free daily files, 2019-01-30, 2019-03-27 (dev), 2019-0
 
 ```
 make setup
-make reproduce        # tests, analysis, claims, figures, claim check from committed result JSONs: about 1.5 minutes
+make reproduce        # tests, analysis, claims, figures, claim check from committed result JSONs: about 2 minutes
 make reproduce-full   # raw ITCH to every result: about 33 CPU-hours for Stage 2 test, 2.7 for dev, 0.7 for Stage 1
 ```
 
-`make reproduce` was run and took 1 min 29 s on a 20-core Windows 11 machine. `make reproduce-full` was run in pieces, not as one command. Result files carry manifests (git SHA, dirty flag, data checksums, seeds).
+`make reproduce` was run and took 1 min 47 s on a 20-core Windows 11 machine. `make reproduce-full` was run in pieces, not as one command. Result files carry manifests (git SHA, dirty flag, data checksums, seeds).
 
 Layout: `src/lobreplay` (parser, books, reconciliation, queue models, simulator), `scripts/` (experiments), `tests/`, `heldout/`, `docs/PRIOR_ART.md`, `HYPOTHESES.md`, `CLAIMS.csv`, `results/`.
 

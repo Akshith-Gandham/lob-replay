@@ -50,6 +50,38 @@ for st in ("ppo", "as_tuned"):
     for reg in ("tight", "wide"):
         add(f"h6.{reg}.{st}.net10_lat0", f"Net 10 s P&L per fill in ticks, {st} ({reg})", H["H6"][f"{reg}:{st}"]["net10_by_latency"]["0"], caveat="negative so no collapse threshold")
         add(f"h6.{reg}.{st}.net10_lat10ms", f"Net 10 s P&L per fill at 10 ms, {st} ({reg})", H["H6"][f"{reg}:{st}"]["net10_by_latency"]["10000000"], caveat="latency 10 ms")
+SR = json.load(open("results/spec_replay.json"))["metrics"]
+LT = json.load(open("results/latency.json"))["metrics"]
+AC = json.load(open("results/ac_analysis.json"))["metrics"]
+add("q.traces", "Quint traces replayed", SR["traces"], caveat="random simulation of specs/lob_matching.qnt, 12 steps")
+add("q.transitions", "Spec transitions replayed against both engines", SR["transitions"], caveat="spec author is the engine author")
+add("q.mismatch_cy", "Replay mismatches, Cython engine", SR["mismatches"]["cy"], caveat="events and book incl. queue order")
+add("q.mismatch_py", "Replay mismatches, reference engine", SR["mismatches"]["py"], caveat="events and book incl. queue order")
+add("q.distinct_full", "Distinct full spec states visited", SR["distinct_states_full"], caveat="includes last-operation variables")
+add("q.distinct_core", "Distinct book/id/STP states visited", SR["distinct_states_book_nextid_stp"], caveat="book, next id, STP mode")
+add("q.trades", "Replayed transitions containing a trade", SR["events"]["trade"], caveat="coverage of matching is thin")
+for n, nm in (("cy", "Cython"), ("py", "reference")):
+    for q in ("50", "95", "99", "99.9"):
+        v = LT["percentiles_ns"][n][q]
+        add(f"s3a.{n}.p{q.replace('.', '_')}_ns", f"{nm} adapter call latency p{q} (ns)", v[0], (v[1], v[2]), caveat="2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution")
+for k, v in LT["ratios"].items():
+    if isinstance(v, list):
+        add(f"s3a.{k}", f"Latency ratio {k}", v[0], (v[1], v[2]), caveat="block bootstrap, 10,000-message blocks")
+    else:
+        add(f"s3a.{k}", f"Latency tail ratio {k}", v, caveat="point estimate")
+for k in ("0", "1", "2", "4"):
+    v = AC["all"]["exec_cost_bps"][k]
+    add(f"s3b.exec_cost_bps.k{k}", f"AC replay execution cost vs slice mid, kappa*T={k} (bps)", v[0], (v[1], v[2]), caveat="5 test days, 1,100 parents per schedule, no impact on later flow (cost floor)")
+add("s3b.twap_vs_k4", "Cost difference kappa*T=4 minus TWAP (bps)", AC["all"]["twap_vs_4"]["mean"], caveat="all 5 days positive; p=1/32 floor")
+add("s3b.h11_ratio", "Predicted over realised cost increase TWAP to kappa*T=4", AC["H11"]["ratio"], caveat="eta fitted on 2 dev days")
+for sym in ("AAPL", "MSFT", "INTC", "AMZN", "GOOGL"):
+    add(f"s3b.h11_ratio_{sym}", f"H11 ratio for {sym}", AC["H11"]["per_ticker"][sym]["ratio"], caveat="eta fitted on 2 dev days")
+for k in ("0", "4"):
+    add(f"s3b.completion_min.k{k}", f"Minimum completion fraction, kappa*T={k}", AC["all"]["completion_min"][k], caveat="all starts")
+for cid, text, pat, val in (("san.tests_passed", "Engine tests passed under ASan and UBSan", r"(\d+) passed", 71), ("san.asan_symbols", "ASan symbols in the instrumented _book.so", r"asan symbols in _book.so: (\d+)", 26),
+                            ("san.ubsan_symbols", "UBSan symbols in the instrumented _book.so", r"ubsan symbols in _book.so: (\d+)", 13)):
+    rows.append(dict(claim_id=cid, claim_text=text, result_file="results/sanitizers.txt", json_path="re:" + pat, expected_value=repr(float(val)), tol=0, git_sha="",
+                     ci_low="", ci_high="", stochastic=0, caveats="WSL Ubuntu, GCC 13.3, lob-simulator 8593966; leak detection off"))
 nest = {}
 for k, v in vals.items():
     cur = nest

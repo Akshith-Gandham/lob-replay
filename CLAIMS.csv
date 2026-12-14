@@ -76,3 +76,38 @@ h6.tight.as_tuned.net10_lat0,"Net 10 s P&L per fill in ticks, as_tuned (tight)",
 h6.tight.as_tuned.net10_lat10ms,"Net 10 s P&L per fill at 10 ms, as_tuned (tight)",results/claims_values.json,h6.tight.as_tuned.net10_lat10ms,-0.8341296740344358,1e-09,,,,0,latency 10 ms
 h6.wide.as_tuned.net10_lat0,"Net 10 s P&L per fill in ticks, as_tuned (wide)",results/claims_values.json,h6.wide.as_tuned.net10_lat0,-19.41469528145859,1e-09,,,,0,negative so no collapse threshold
 h6.wide.as_tuned.net10_lat10ms,"Net 10 s P&L per fill at 10 ms, as_tuned (wide)",results/claims_values.json,h6.wide.as_tuned.net10_lat10ms,-19.46528796071207,1e-09,,,,0,latency 10 ms
+q.traces,Quint traces replayed,results/claims_values.json,q.traces,20000.0,1e-09,,,,0,"random simulation of specs/lob_matching.qnt, 12 steps"
+q.transitions,Spec transitions replayed against both engines,results/claims_values.json,q.transitions,240000.0,1e-09,,,,0,spec author is the engine author
+q.mismatch_cy,"Replay mismatches, Cython engine",results/claims_values.json,q.mismatch_cy,0.0,1e-09,,,,0,events and book incl. queue order
+q.mismatch_py,"Replay mismatches, reference engine",results/claims_values.json,q.mismatch_py,0.0,1e-09,,,,0,events and book incl. queue order
+q.distinct_full,Distinct full spec states visited,results/claims_values.json,q.distinct_full,69889.0,1e-09,,,,0,includes last-operation variables
+q.distinct_core,Distinct book/id/STP states visited,results/claims_values.json,q.distinct_core,18666.0,1e-09,,,,0,"book, next id, STP mode"
+q.trades,Replayed transitions containing a trade,results/claims_values.json,q.trades,8491.0,1e-09,,,,0,coverage of matching is thin
+s3a.cy.p50_ns,Cython adapter call latency p50 (ns),results/claims_values.json,s3a.cy.p50_ns,9234.0,1e-09,,8920.0,9476.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.cy.p95_ns,Cython adapter call latency p95 (ns),results/claims_values.json,s3a.cy.p95_ns,32320.0,1e-09,,31767.0,33169.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.cy.p99_ns,Cython adapter call latency p99 (ns),results/claims_values.json,s3a.cy.p99_ns,62324.0,1e-09,,61256.0,63410.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.cy.p99_9_ns,Cython adapter call latency p99.9 (ns),results/claims_values.json,s3a.cy.p99_9_ns,292634.0,1e-09,,280261.0,302924.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.py.p50_ns,reference adapter call latency p50 (ns),results/claims_values.json,s3a.py.p50_ns,27665.0,1e-09,,27191.0,28147.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.py.p95_ns,reference adapter call latency p95 (ns),results/claims_values.json,s3a.py.p95_ns,107412.0,1e-09,,105572.0,109284.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.py.p99_ns,reference adapter call latency p99 (ns),results/claims_values.json,s3a.py.p99_ns,191628.0,1e-09,,188345.0,194968.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.py.p99_9_ns,reference adapter call latency p99.9 (ns),results/claims_values.json,s3a.py.p99_9_ns,659242.0,1e-09,,642374.0,676553.0,1,"2 test days, 5 tickers, run concurrently with a JVM; includes Python bookkeeping; 100-200 ns timer resolution"
+s3a.py_over_cy_p50,Latency ratio py_over_cy_p50,results/claims_values.json,s3a.py_over_cy_p50,2.995993069092484,1e-09,,2.9701851658123233,3.022176097880708,1,"block bootstrap, 10,000-message blocks"
+s3a.py_over_cy_p99.9,Latency ratio py_over_cy_p99.9,results/claims_values.json,s3a.py_over_cy_p99.9,2.252786757519632,1e-09,,2.1951479579036324,2.332006478315638,1,"block bootstrap, 10,000-message blocks"
+s3a.cy_p999_over_p50,Latency tail ratio cy_p999_over_p50,results/claims_values.json,s3a.cy_p999_over_p50,31.690924842971626,1e-09,,,,0,point estimate
+s3a.py_p999_over_p50,Latency tail ratio py_p999_over_p50,results/claims_values.json,s3a.py_p999_over_p50,23.829459606000363,1e-09,,,,0,point estimate
+s3b.exec_cost_bps.k0,"AC replay execution cost vs slice mid, kappa*T=0 (bps)",results/claims_values.json,s3b.exec_cost_bps.k0,1.0929041388155099,1e-09,,0.9944058436053738,1.1830537577809075,1,"5 test days, 1,100 parents per schedule, no impact on later flow (cost floor)"
+s3b.exec_cost_bps.k1,"AC replay execution cost vs slice mid, kappa*T=1 (bps)",results/claims_values.json,s3b.exec_cost_bps.k1,1.097092680949088,1e-09,,0.9985016535503046,1.186026967544853,1,"5 test days, 1,100 parents per schedule, no impact on later flow (cost floor)"
+s3b.exec_cost_bps.k2,"AC replay execution cost vs slice mid, kappa*T=2 (bps)",results/claims_values.json,s3b.exec_cost_bps.k2,1.1112018580430887,1e-09,,1.0103014825789312,1.199710891923739,1,"5 test days, 1,100 parents per schedule, no impact on later flow (cost floor)"
+s3b.exec_cost_bps.k4,"AC replay execution cost vs slice mid, kappa*T=4 (bps)",results/claims_values.json,s3b.exec_cost_bps.k4,1.1559924816283007,1e-09,,1.0376235264675322,1.2556577002329403,1,"5 test days, 1,100 parents per schedule, no impact on later flow (cost floor)"
+s3b.twap_vs_k4,Cost difference kappa*T=4 minus TWAP (bps),results/claims_values.json,s3b.twap_vs_k4,0.06308834281279088,1e-09,,,,0,all 5 days positive; p=1/32 floor
+s3b.h11_ratio,Predicted over realised cost increase TWAP to kappa*T=4,results/claims_values.json,s3b.h11_ratio,1.2934629538043116,1e-09,,,,0,eta fitted on 2 dev days
+s3b.h11_ratio_AAPL,H11 ratio for AAPL,results/claims_values.json,s3b.h11_ratio_AAPL,0.723343570444471,1e-09,,,,0,eta fitted on 2 dev days
+s3b.h11_ratio_MSFT,H11 ratio for MSFT,results/claims_values.json,s3b.h11_ratio_MSFT,0.45958774076370745,1e-09,,,,0,eta fitted on 2 dev days
+s3b.h11_ratio_INTC,H11 ratio for INTC,results/claims_values.json,s3b.h11_ratio_INTC,0.5364089712028257,1e-09,,,,0,eta fitted on 2 dev days
+s3b.h11_ratio_AMZN,H11 ratio for AMZN,results/claims_values.json,s3b.h11_ratio_AMZN,1.4852156878353855,1e-09,,,,0,eta fitted on 2 dev days
+s3b.h11_ratio_GOOGL,H11 ratio for GOOGL,results/claims_values.json,s3b.h11_ratio_GOOGL,1.8899396667330965,1e-09,,,,0,eta fitted on 2 dev days
+s3b.completion_min.k0,"Minimum completion fraction, kappa*T=0",results/claims_values.json,s3b.completion_min.k0,1.0,1e-09,,,,0,all starts
+s3b.completion_min.k4,"Minimum completion fraction, kappa*T=4",results/claims_values.json,s3b.completion_min.k4,1.0,1e-09,,,,0,all starts
+san.tests_passed,Engine tests passed under ASan and UBSan,results/sanitizers.txt,re:(\d+) passed,71.0,0,,,,0,"WSL Ubuntu, GCC 13.3, lob-simulator 8593966; leak detection off"
+san.asan_symbols,ASan symbols in the instrumented _book.so,results/sanitizers.txt,re:asan symbols in _book.so: (\d+),26.0,0,,,,0,"WSL Ubuntu, GCC 13.3, lob-simulator 8593966; leak detection off"
+san.ubsan_symbols,UBSan symbols in the instrumented _book.so,results/sanitizers.txt,re:ubsan symbols in _book.so: (\d+),13.0,0,,,,0,"WSL Ubuntu, GCC 13.3, lob-simulator 8593966; leak detection off"

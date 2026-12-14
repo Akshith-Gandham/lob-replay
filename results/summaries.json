@@ -47,8 +47,8 @@
  },
  "manifest": {
   "run_id": "summaries",
-  "git_sha": "0fadb1f",
-  "dirty": false,
+  "git_sha": "2b02c37",
+  "dirty": true,
   "lobsim": {
    "git_sha": "8593966",
    "dirty": false
@@ -60,6 +60,6 @@
   ],
   "python_version": "3.11.12",
   "platform": "Windows-10-10.0.26300-SP0",
-  "wall_seconds": 0.0
+  "wall_seconds": 2.1
  }
 }
