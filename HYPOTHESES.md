@@ -210,3 +210,7 @@ Quint, sanitizer and Stage 3 were added at the user's request after Stage 2 clos
 - Day-level bootstrap intervals (5 test days) and exact sign-flip p-values, uncorrected, with the 1/32 floor stated.
 
 **H2 wording (Quint).** Apalache reports whether an invariant holds to a given depth but not a reachable-state count, so "at least 50,000 distinct states" is evaluated on the states visited by the random-simulation traces that are also replayed against both engines (counted explicitly), and the symbolic check is reported as "no counterexample up to depth N". This is a change to how the number is obtained, made before the large run's count was inspected.
+
+## AMENDMENT 2026-12-13 (S3b metric, before any test-day Stage 3 run)
+
+A first look at one dev ticker-day (AAPL 2019-01-30, four starts) showed that shortfall against the arrival mid is dominated by the price drift over the 30 minutes (values from -27 to +35 bps), which has nothing to do with how the schedule sweeps the book. H10 as written would then be decided by drift. Change, made before any test-day output exists: **H10's primary metric is execution cost against the mid at each slice time**, volume-weighted over filled shares, in bps of the arrival mid: sum of filled shares times (average fill price minus slice mid) divided by filled shares times arrival mid. Shortfall against the arrival mid is reported as a descriptive column only, with its spread across starts. H10's prediction and fail rule are otherwise unchanged. H11 uses the same cost definition in dollars.
